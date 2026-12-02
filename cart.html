@@ -19,11 +19,7 @@
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Vazirmatn", system-ui, sans-serif;
@@ -32,10 +28,7 @@
       line-height: 1.7;
     }
 
-    .container {
-      width: min(920px, 92%);
-      margin-inline: auto;
-    }
+    .container { width: min(920px, 92%); margin-inline: auto; }
 
     header {
       border-bottom: 1px solid var(--border);
@@ -46,57 +39,51 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
+      min-height: 72px;
+      gap: 12px;
     }
 
-    .brand-name {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--text);
-      text-decoration: none;
-    }
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
+    .brand-name { font-size: 1.2rem; font-weight: 900; }
+    .brand-slogan { font-size: 0.76rem; color: var(--accent); font-weight: 700; }
 
     .back-link {
       color: var(--accent);
       text-decoration: none;
       font-weight: 700;
+      font-size: 0.92rem;
     }
 
-    main {
-      padding: 44px 0;
-    }
+    main { padding: 36px 0 64px; }
+    h1 { font-size: 1.6rem; font-weight: 900; margin-bottom: 20px; }
 
-    h1 {
-      font-size: 1.8rem;
-      margin-bottom: 24px;
-    }
+    .cart-list { display: grid; gap: 14px; margin-bottom: 24px; }
 
-    .cart-box {
+    .cart-item {
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 16px;
+      align-items: center;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px;
+      padding: 16px;
     }
 
-    .cart-item {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 16px 0;
-      border-bottom: 1px solid var(--border);
+    .cart-item img {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 12px;
+      background: var(--surface-2);
+      display: block;
     }
 
-    .cart-item:last-child {
-      border-bottom: none;
-    }
+    .item-title { font-weight: 800; font-size: 1.05rem; }
+    .item-meta { color: var(--muted); font-size: 0.88rem; margin-top: 4px; }
+    .item-price { color: var(--accent); font-weight: 800; margin-top: 6px; font-size: 0.95rem; }
 
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
 
     .qty-btn {
       width: 32px;
@@ -106,135 +93,175 @@
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .remove-btn {
       background: transparent;
-      border: 1px solid rgba(255, 77, 26, 0.4);
-      color: var(--accent);
-      padding: 6px 12px;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
       border-radius: 8px;
       font-family: inherit;
+      font-size: 0.82rem;
       cursor: pointer;
     }
 
-    .summary {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
-    .total {
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--accent);
+    .total-label { color: var(--muted); font-size: 0.92rem; }
+    .total-price { font-size: 1.35rem; font-weight: 900; color: var(--accent); }
+
+    .btn-checkout {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
     }
 
-    .empty {
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
       text-align: center;
-      padding: 36px 12px;
       color: var(--muted);
+    }
+
+    .empty-box a {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .cart-item { grid-template-columns: 72px 1fr; }
+      .qty-controls { grid-column: 1 / -1; justify-content: flex-end; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a href="index.html" class="brand-name">متین اسپرت — با ما بدرخش</a>
-      <a href="index.html" class="back-link">← بازگشت به فروشگاه</a>
+      <a href="index.html" class="brand">
+        <span class="brand-name">متین اسپرت</span>
+        <span class="brand-slogan">با ما بدرخش</span>
+      </a>
+      <a href="index.html" class="back-link">بازگشت به فروشگاه ←</a>
     </div>
   </header>
 
   <main class="container">
     <h1>سبد خرید شما</h1>
-    <div class="cart-box" id="cartContainer"></div>
+    <div id="cartContainer"></div>
   </main>
 
   <script>
     const CART_KEY = "matin_sport_cart";
+    const toFaDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    const formatPrice = (n) => `${toFaDigits(Number(n || 0).toLocaleString("en-US"))} تومان`;
+
     const container = document.getElementById("cartContainer");
 
     function getCart() {
-      return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      } catch {
+        return [];
+      }
     }
 
-    function setCart(items) {
-      localStorage.setItem(CART_KEY, JSON.stringify(items));
-      renderCart();
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      render();
     }
 
-    function formatPrice(num) {
-      return Number(num).toLocaleString("fa-IR") + " تومان";
-    }
-
-    function renderCart() {
-      const items = getCart();
-      if (!items.length) {
+    function render() {
+      const cart = getCart();
+      if (!cart.length) {
         container.innerHTML = `
-          <div class="empty">
+          <div class="empty-box">
             <p>سبد خرید شما در حال حاضر خالی است.</p>
-            <br />
-            <a href="index.html" class="back-link">رفتن به صفحه محصولات</a>
+            <a href="index.html">مشاهده کفش‌ها</a>
           </div>
         `;
         return;
       }
 
-      const itemsHtml = items
-        .map(
-          (item, index) => `
-          <div class="cart-item">
-            <div>
-              <strong>${item.name}</strong>
-              <div style="color: var(--muted); font-size: 0.9rem;">
-                ${item.category} | سایز: ${item.size} | قیمت واحد: ${formatPrice(item.price)}
-              </div>
-            </div>
-            <div class="qty-controls">
-              <button type="button" class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
-              <span>${item.qty}</span>
-              <button type="button" class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
-              <button type="button" class="remove-btn" onclick="removeItem(${index})">حذف</button>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-
-      const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const total = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
 
       container.innerHTML = `
-        ${itemsHtml}
-        <div class="summary">
-          <div>مبلغ قابل پرداخت:</div>
-          <div class="total">${formatPrice(total)}</div>
+        <div class="cart-list">
+          ${cart.map((item, idx) => `
+            <div class="cart-item">
+              <img src="${item.image || "mercurial-superfly-10-side.jpg"}" alt="${item.name}" />
+              <div>
+                <div class="item-title">${item.name}</div>
+                <div class="item-meta">${item.category || "کفش چمنی"} | سایز: ${toFaDigits(item.size)}</div>
+                <div class="item-price">${formatPrice(Number(item.price) * Number(item.qty))}</div>
+              </div>
+              <div class="qty-controls">
+                <button type="button" class="qty-btn" data-action="dec" data-index="${idx}">−</button>
+                <span>${toFaDigits(item.qty)}</span>
+                <button type="button" class="qty-btn" data-action="inc" data-index="${idx}">+</button>
+                <button type="button" class="remove-btn" data-action="del" data-index="${idx}">حذف</button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div class="summary-box">
+          <div>
+            <div class="total-label">جمع کل سبد خرید</div>
+            <div class="total-price">${formatPrice(total)}</div>
+          </div>
+          <button type="button" class="btn-checkout" id="checkoutBtn">ثبت درخواست سفارش</button>
         </div>
       `;
+
+      document.getElementById("checkoutBtn").addEventListener("click", () => {
+        alert(`سفارش شما با مبلغ ${formatPrice(total)} ثبت اولیه شد.`);
+      });
     }
 
-    window.changeQty = function (index, delta) {
-      const items = getCart();
-      items[index].qty += delta;
-      if (items[index].qty <= 0) {
-        items.splice(index, 1);
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.index);
+      const action = btn.dataset.action;
+      const cart = getCart();
+      if (!cart[idx]) return;
+
+      if (action === "inc") cart[idx].qty += 1;
+      if (action === "dec") {
+        cart[idx].qty -= 1;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
       }
-      setCart(items);
-    };
+      if (action === "del") cart.splice(idx, 1);
 
-    window.removeItem = function (index) {
-      const items = getCart();
-      items.splice(index, 1);
-      setCart(items);
-    };
+      saveCart(cart);
+    });
 
-    renderCart();
+    render();
   </script>
 </body>
 </html>
