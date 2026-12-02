@@ -1,86 +1,12 @@
-<!DOCTYPE html> <html lang="fa" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Matin Sport | متین اسپرت</title>
+<!DOCTYPE html> <html lang="fa" dir="rtl"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>Matin Sport</title> <style> \* { margin: 0; padding: 0; box-sizing: border-box; } body { font-family: Tahoma; background: #f5f5f5; color: #111; } header { background: #000; color: white; padding: 25px 8%; display: flex; justify-content: space-between; align-items: center; } .logo { font-size: 27px; font-weight: bold; } nav a { color: white; text-decoration: none; margin: 0 12px; } .hero { background: #111; color: white; text-align: center; padding: 100px 20px; } .hero h1 { font-size: 42px; margin-bottom: 20px; } .hero p { font-size: 18px; margin-bottom: 30px; } .btn { background: white; color: black; padding: 13px 30px; text-decoration: none; border-radius: 5px; } .categories { padding: 50px 8%; text-align: center; } .category-box { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; } .category { background: black; color: white; padding: 30px; width: 220px; border-radius: 10px; } .products { padding: 50px 8%; text-align: center; } .product-card { background: white; width: 300px; margin: auto; padding: 25px; border-radius: 12px; text-align: right; } .product-image { height: 170px; background: #eee; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #777; } .product-card p { margin: 12px 0; } .price { font-size: 20px; font-weight: bold; margin: 20px 0; } .buy-btn { display: block; background: black; color: white; text-align: center; padding: 13px; text-decoration: none; } footer { background: black; color: white; text-align: center; padding: 30px; } </style> </head> <body>
 
-<style> \* { margin: 0; padding: 0; box-sizing: border-box; }
-
-body { font-family: Tahoma, sans-serif; background: #f5f5f5; color: #111; }
-
-header { background: #000; color: white; padding: 25px 8%; display: flex; justify-content: space-between; align-items: center; }
-
-.logo { font-size: 27px; font-weight: bold; letter-spacing: 2px; }
-
-nav a { color: white; text-decoration: none; margin: 0 12px; font-size: 14px; }
-
-nav a:hover { color: #aaa; }
-
-.hero { background: #111; color: white; text-align: center; padding: 100px 20px; }
-
-.hero h1 { font-size: 42px; margin-bottom: 20px; }
-
-.hero p { font-size: 18px; margin-bottom: 30px; }
-
-.btn { background: white; color: black; padding: 13px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: bold; }
-
-.btn:hover { background: #ccc; }
-
-.categories { padding: 50px 8%; text-align: center; }
-
-.categories h2, .products h2 { font-size: 28px; margin-bottom: 30px; }
-
-.category-box { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
-
-.category { background: black; color: white; padding: 30px; width: 220px; border-radius: 10px; font-size: 19px; }
-
-.products { padding: 50px 8%; text-align: center; }
-
-.product-card { background: white; width: 300px; margin: auto; padding: 25px; border-radius: 12px; box-shadow: 0 3px 15px #ddd; text-align: right; }
-
-.product-image { height: 170px; background: #eee; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; color: #777; border-radius: 8px; }
-
-.product-card h3 { font-size: 19px; margin-bottom: 15px; }
-
-.product-card p { margin: 12px 0; }
-
-.price { font-size: 20px; font-weight: bold; margin: 20px 0; }
-
-.buy-btn { display: block; background: black; color: white; text-align: center; padding: 13px; text-decoration: none; border-radius: 5px; }
-
-footer { background: black; color: white; text-align: center; padding: 30px; margin-top: 40px; }
-
-</style> </head>
-
-<body>
-
-<header> <div class="logo">MATIN SPORT</div>
-
-<nav> <a href="#">خانه</a> <a href="#categories">دسته بندی</a> <a href="#products">محصولات</a> <a href="#contact">تماس با ما</a> </nav> </header>
+<header> <div class="logo">MATIN SPORT</div> <nav> <a href="#">خانه</a> <a href="#categories">دسته بندی</a> <a href="#products">محصولات</a> <a href="#contact">تماس با ما</a> </nav> </header>
 
 <section class="hero"> <h1>MATIN SPORT</h1> <p>با ما بدرخش</p> <p>فروش تخصصی کفش فوتبال و فوتسال</p> <a href="#products" class="btn">مشاهده محصولات</a> </section>
 
-<section class="categories" id="categories"> <h2>دسته بندی محصولات</h2>
+<section class="categories" id="categories"> <h2>دسته بندی محصولات</h2> <div class="category-box"> <div class="category">کفش فوتبال چمنی</div> <div class="category">کفش فوتسال</div> </div> </section>
 
-<div class="category-box"> <div class="category"> کفش فوتبال چمنی </div>
-
-<div class="category"> کفش فوتسال </div> </div> </section>
-
-<section class="products" id="products"> <h2>محصولات فروشگاه</h2>
-
-<div class="product-card">
-
-<div class="product-image"> تصویر محصول </div>
-
-<h3>G.T Mercurial Superfly 10</h3>
-
-<p>برند: Nike</p>
-
-<p>نوع کفش: فوتبال چمنی</p>
-
-<p>سایزبندی: 38 تا 43</p>
-
-<div class="price"> 10,000,000 تومان </div>
-
-<a href="#" class="buy-btn"> خرید محصول </a>
-
-</div> </section>
+<section class="products" id="products"> <h2>محصولات فروشگاه</h2> <div class="product-card"> <div class="product-image">تصویر محصول</div> <h3>G.T Mercurial Superfly 10</h3> <p>برند: Nike</p> <p>نوع کفش: فوتبال چمنی</p> <p>سایزبندی: 38 تا 43</p> <div class="price">10,000,000 تومان</div> <a href="#" class="buy-btn">خرید محصول</a> </div> </section>
 
 <footer id="contact"> <h3>MATIN SPORT</h3> <p>با ما بدرخش</p> <p>فروشگاه آنلاین تخصصی کفش فوتبال و فوتسال</p> <p>تمامی حقوق متعلق به متین اسپرت است.</p> </footer>
 
