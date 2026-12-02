@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سبد خرید | متین اسپرت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #13171d;
+      --surface-2: #1b2028;
+      --text: #f5f7fa;
+      --muted: #9aa4b2;
+      --accent: #ff4d1a;
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Vazirmatn", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .container {
+      width: min(920px, 92%);
+      margin-inline: auto;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+    }
+
+    .brand-name {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    main {
+      padding: 44px 0;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+
+    .cart-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .cart-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 77, 26, 0.4);
+      color: var(--accent);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .summary {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .total {
+      font-size: 1.3rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand-name">متین اسپرت — با ما بدرخش</a>
+      <a href="index.html" class="back-link">← بازگشت به فروشگاه</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>سبد خرید شما</h1>
+    <div class="cart-box" id="cartContainer"></div>
+  </main>
+
+  <script>
+    const CART_KEY = "matin_sport_cart";
+    const container = document.getElementById("cartContainer");
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    }
+
+    function setCart(items) {
+      localStorage.setItem(CART_KEY, JSON.stringify(items));
+      renderCart();
+    }
+
+    function formatPrice(num) {
+      return Number(num).toLocaleString("fa-IR") + " تومان";
+    }
+
+    function renderCart() {
+      const items = getCart();
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="empty">
+            <p>سبد خرید شما در حال حاضر خالی است.</p>
+            <br />
+            <a href="index.html" class="back-link">رفتن به صفحه محصولات</a>
+          </div>
+        `;
+        return;
+      }
+
+      const itemsHtml = items
+        .map(
+          (item, index) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="color: var(--muted); font-size: 0.9rem;">
+                ${item.category} | سایز: ${item.size} | قیمت واحد: ${formatPrice(item.price)}
+              </div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQty(${index}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQty(${index}, 1)">+</button>
+              <button type="button" class="remove-btn" onclick="removeItem(${index})">حذف</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      const total = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      container.innerHTML = `
+        ${itemsHtml}
+        <div class="summary">
+          <div>مبلغ قابل پرداخت:</div>
+          <div class="total">${formatPrice(total)}</div>
+        </div>
+      `;
+    }
+
+    window.changeQty = function (index, delta) {
+      const items = getCart();
+      items[index].qty += delta;
+      if (items[index].qty <= 0) {
+        items.splice(index, 1);
+      }
+      setCart(items);
+    };
+
+    window.removeItem = function (index) {
+      const items = getCart();
+      items.splice(index, 1);
+      setCart(items);
+    };
+
+    renderCart();
+  </script>
+</body>
+</html>
