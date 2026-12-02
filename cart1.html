@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سبد خرید | متین اسپرت</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --surface: #13171d;
+      --surface-2: #1b2028;
+      --text: #f5f7fa;
+      --muted: #9aa4b2;
+      --accent: #ff4d1a;
+      --accent-soft: rgba(255, 77, 26, 0.14);
+      --border: rgba(255, 255, 255, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Vazirmatn", system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 92px;
+    }
+
+    .container { width: min(920px, 92%); margin-inline: auto; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      gap: 12px;
+    }
+
+    .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
+    .brand-name { font-size: 1.18rem; font-weight: 900; }
+    .brand-slogan { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    main { padding: 28px 0 36px; }
+    h1 { font-size: 1.45rem; font-weight: 900; margin-bottom: 18px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .shipment-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .shipment-title { font-weight: 800; font-size: 1.02rem; }
+    .shipment-sub { color: var(--muted); font-size: 0.85rem; }
+
+    .cart-list { display: grid; gap: 14px; }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 84px 1fr auto;
+      gap: 14px;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .cart-item img {
+      width: 84px;
+      height: 84px;
+      object-fit: cover;
+      border-radius: 10px;
+      background: var(--surface);
+      display: block;
+    }
+
+    .item-title { font-weight: 800; font-size: 0.98rem; }
+    .item-meta { color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+    .item-price { color: var(--accent); font-weight: 800; margin-top: 6px; font-size: 0.94rem; }
+
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+
+    .qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .remove-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .shipping-box {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .shipping-options { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .ship-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ship-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .info-note {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-bottom: 16px;
+    }
+
+    .section-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 0.94rem;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      padding-top: 12px;
+      font-size: 1.08rem;
+      font-weight: 900;
+    }
+
+    .summary-row.total span:last-child { color: var(--accent); }
+
+    .actions-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+      z-index: 30;
+    }
+
+    .sticky-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sticky-label { font-size: 0.8rem; color: var(--muted); }
+    .sticky-amount { font-size: 1.08rem; font-weight: 900; color: var(--accent); }
+
+    .empty-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .empty-box a {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 560px) {
+      .cart-item { grid-template-columns: 72px 1fr; }
+      .qty-controls { grid-column: 1 / -1; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-name">متین اسپرت</span>
+        <span class="brand-slogan">با ما بدرخش</span>
+      </a>
+      <a href="index.html" class="back-link">بازگشت به فروشگاه ←</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>سبد خرید شما</h1>
+    <div id="cartContainer"></div>
+  </main>
+
+  <div class="sticky-bar" id="stickyBar" style="display: none;">
+    <div class="container sticky-inner">
+      <div>
+        <div class="sticky-label">مبلغ قابل پرداخت</div>
+        <div class="sticky-amount" id="stickyTotal">۰ تومان</div>
+      </div>
+      <button type="button" class="btn-primary" id="stickySubmitBtn">ثبت سفارش در واتساپ</button>
+    </div>
+  </div>
+
+  <script>
+    const CART_KEY = "matin_sport_cart";
+
+    // شماره واتساپ فروشنده بدون صفر اول و با کد کشور (مثلاً 989123456789)
+    const WHATSAPP_NUMBER = "989120000000";
+
+    // اختیاری: توکن ربات تلگرام و Chat ID برای ارسال مستقیم
+    const TELEGRAM_BOT_TOKEN = "";
+    const TELEGRAM_CHAT_ID = "";
+
+    // هزینه ارسال بر اساس روش انتخاب‌شده (تومان)
+    const SHIPPING_METHODS = {
+      standard: { label: "ارسال عادی", cost: 0 },
+      express: { label: "ارسال فوری", cost: 0 }
+    };
+
+    let selectedShipping = "standard";
+
+    const toFaDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    const formatPrice = (n) => `${toFaDigits(Number(n || 0).toLocaleString("en-US"))} تومان`;
+
+    const container = document.getElementById("cartContainer");
+    const stickyBar = document.getElementById("stickyBar");
+
+    function getCart() {
+      try {
+        return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      render();
+    }
+
+    function getCustomerData() {
+      const name = document.getElementById("custName")?.value.trim() || "";
+      const phone = document.getElementById("custPhone")?.value.trim() || "";
+      const address = document.getElementById("custAddress")?.value.trim() || "";
+      return { name, phone, address };
+    }
+
+    function validateCustomer(customer) {
+      if (!customer.name || !customer.phone || !customer.address) {
+        alert("لطفاً نام و نام خانوادگی، شماره موبایل و آدرس کامل را وارد کنید.");
+        return false;
+      }
+      return true;
+    }
+
+    function buildOrderText(cart, customer) {
+      const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+      const shippingInfo = SHIPPING_METHODS[selectedShipping] || SHIPPING_METHODS.standard;
+      const shippingCost = Number(shippingInfo.cost || 0);
+      const payable = itemsTotal + shippingCost;
+
+      const lines = cart.map((item, idx) =>
+        `${toFaDigits(idx + 1)}. ${item.name} | سایز: ${toFaDigits(item.size)} | تعداد: ${toFaDigits(item.qty)} | قیمت: ${formatPrice(Number(item.price) * Number(item.qty))}`
+      );
+
+      return [
+        "🛍 سفارش جدید - متین اسپرت",
+        "------------------------",
+        ...lines,
+        "------------------------",
+        `📦 شیوه ارسال: ${shippingInfo.label}`,
+        `🚚 هزینه ارسال: ${shippingCost === 0 ? "رایگان / هماهنگی" : formatPrice(shippingCost)}`,
+        `💰 مبلغ قابل پرداخت: ${formatPrice(payable)}`,
+        "------------------------",
+        `👤 مشتری: ${customer.name}`,
+        `📱 موبایل: ${toFaDigits(customer.phone)}`,
+        `📍 آدرس: ${customer.address}`
+      ].join("\n");
+    }
+
+    function sendToWhatsApp(cart) {
+      const customer = getCustomerData();
+      if (!validateCustomer(customer)) return;
+      const text = buildOrderText(cart, customer);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    async function sendToTelegram(cart) {
+      const customer = getCustomerData();
+      if (!validateCustomer(customer)) return;
+      const text = buildOrderText(cart, customer);
+      const statusEl = document.getElementById("statusMsg");
+
+      if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+        try {
+          const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
+          });
+          if (res.ok && statusEl) {
+            statusEl.textContent = "سفارش با موفقیت به تلگرام ارسال شد.";
+            return;
+          }
+        } catch {}
+      }
+
+      window.open(`https://t.me/share/url?url=${encodeURIComponent("متین اسپرت")}&text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function render() {
+      const cart = getCart();
+      if (!cart.length) {
+        stickyBar.style.display = "none";
+        container.innerHTML = `
+          <div class="empty-box">
+            <p>سبد خرید شما در حال حاضر خالی است.</p>
+            <a href="index.html">مشاهده کفش‌ها</a>
+          </div>
+        `;
+        return;
+      }
+
+      stickyBar.style.display = "block";
+
+      const totalCount = cart.reduce((sum, item) => sum + Number(item.qty), 0);
+      const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+      const shippingInfo = SHIPPING_METHODS[selectedShipping] || SHIPPING_METHODS.standard;
+      const shippingCost = Number(shippingInfo.cost || 0);
+      const payable = itemsTotal + shippingCost;
+
+      document.getElementById("stickyTotal").textContent = formatPrice(payable);
+
+      container.innerHTML = `
+        <div class="card">
+          <div class="shipment-head">
+            <div>
+              <div class="shipment-title">مرسوله ۱ از ۱</div>
+              <div class="shipment-sub">${shippingInfo.label} • ${toFaDigits(totalCount)} کالا</div>
+            </div>
+            <div class="shipment-sub">هزینه ارسال: ${shippingCost === 0 ? "رایگان / هماهنگی" : formatPrice(shippingCost)}</div>
+          </div>
+
+          <div class="cart-list">
+            ${cart.map((item, idx) => `
+              <div class="cart-item">
+                <img src="${item.image || "mercurial-superfly-10-side.jpg"}" alt="${item.name}" />
+                <div>
+                  <div class="item-title">${item.name}</div>
+                  <div class="item-meta">سایز: ${toFaDigits(item.size)}</div>
+                  <div class="item-price">${formatPrice(Number(item.price) * Number(item.qty))}</div>
+                </div>
+                <div class="qty-controls">
+                  <button type="button" class="qty-btn" data-action="dec" data-index="${idx}">−</button>
+                  <span>${toFaDigits(item.qty)}</span>
+                  <button type="button" class="qty-btn" data-action="inc" data-index="${idx}">+</button>
+                  <button type="button" class="remove-btn" data-action="del" data-index="${idx}">حذف</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="shipping-box">
+            <div class="shipment-sub">شیوه ارسال را انتخاب کنید:</div>
+            <div class="shipping-options">
+              <button type="button" class="ship-btn ${selectedShipping === "standard" ? "active" : ""}" data-ship="standard">ارسال عادی</button>
+              <button type="button" class="ship-btn ${selectedShipping === "express" ? "active" : ""}" data-ship="express">ارسال فوری</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-note">
+          پس از ثبت سفارش، جزئیات دقیق ارسال و تسویه توسط فروشگاه متین اسپرت با شما هماهنگ می‌شود.
+        </div>
+
+        <div class="card">
+          <div class="section-title">اطلاعات تحویل سفارش</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="custName">نام و نام خانوادگی</label>
+              <input type="text" id="custName" placeholder="نام و نام خانوادگی" />
+            </div>
+            <div class="field">
+              <label for="custPhone">شماره موبایل</label>
+              <input type="tel" id="custPhone" placeholder="۰۹۱۲..." />
+            </div>
+            <div class="field full">
+              <label for="custAddress">آدرس کامل پستی</label>
+              <textarea id="custAddress" rows="2" placeholder="شهر، خیابان، کوچه، پلاک و کد پستی..."></textarea>
+            </div>
+          </div>
+          <div class="status-msg" id="statusMsg"></div>
+        </div>
+
+        <div class="card">
+          <div class="summary-row">
+            <span>قیمت کالا (${toFaDigits(totalCount)} کالا)</span>
+            <span>${formatPrice(itemsTotal)}</span>
+          </div>
+          <div class="summary-row">
+            <span>هزینه ارسال</span>
+            <span>${shippingCost === 0 ? "رایگان / هماهنگی" : formatPrice(shippingCost)}</span>
+          </div>
+          <div class="summary-row total">
+            <span>مبلغ قابل پرداخت</span>
+            <span>${formatPrice(payable)}</span>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn-primary" id="waBtn">ارسال سفارش در واتساپ</button>
+            <button type="button" class="btn-secondary" id="tgBtn">ارسال به تلگرام</button>
+          </div>
+        </div>
+      `;
+
+      document.querySelectorAll("[data-ship]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedShipping = btn.dataset.ship;
+          render();
+        });
+      });
+
+      document.getElementById("waBtn").addEventListener("click", () => sendToWhatsApp(cart));
+      document.getElementById("tgBtn").addEventListener("click", () => sendToTelegram(cart));
+      document.getElementById("stickySubmitBtn").onclick = () => sendToWhatsApp(cart);
+    }
+
+    container.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.index);
+      const action = btn.dataset.action;
+      const cart = getCart();
+      if (!cart[idx]) return;
+
+      if (action === "inc") cart[idx].qty += 1;
+      if (action === "dec") {
+        cart[idx].qty -= 1;
+        if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      }
+      if (action === "del") cart.splice(idx, 1);
+
+      saveCart(cart);
+    });
+
+    render();
+  </script>
+</body>
+</html>
