@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سبد خرید | متین اسپرت</title>
+  <title>سبد خرید و پرداخت | متین اسپرت</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -29,7 +29,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      padding-bottom: 96px;
+      padding-bottom: 102px;
     }
 
     .container { width: min(920px, 92%); margin-inline: auto; }
@@ -46,51 +46,65 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 70px;
+      min-height: 68px;
       gap: 12px;
     }
 
     .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
-    .brand-name { font-size: 1.18rem; font-weight: 900; }
-    .brand-slogan { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+    .brand-name { font-size: 1.15rem; font-weight: 900; }
+    .brand-slogan { font-size: 0.74rem; color: var(--accent); font-weight: 700; }
 
     .back-link {
       color: var(--accent);
       text-decoration: none;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    main { padding: 28px 0 36px; }
-    h1 { font-size: 1.45rem; font-weight: 900; margin-bottom: 18px; }
+    main { padding: 24px 0 36px; }
+
+    .block-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      margin: 18px 0 10px;
+    }
+
+    .block-title:first-child { margin-top: 0; }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
-    .shipment-head {
+    .shipment-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
+      margin-bottom: 4px;
     }
 
-    .shipment-title { font-weight: 800; font-size: 1.02rem; }
-    .shipment-sub { color: var(--muted); font-size: 0.85rem; }
+    .shipment-title { font-weight: 900; font-size: 1.05rem; }
+
+    .shipment-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
 
     .cart-list { display: grid; gap: 14px; }
 
     .cart-item {
       display: grid;
-      grid-template-columns: 84px 1fr auto;
+      grid-template-columns: 92px 1fr;
       gap: 14px;
       align-items: center;
       background: var(--surface-2);
@@ -100,8 +114,8 @@
     }
 
     .cart-item img {
-      width: 84px;
-      height: 84px;
+      width: 92px;
+      height: 92px;
       object-fit: cover;
       border-radius: 10px;
       background: var(--surface);
@@ -109,61 +123,128 @@
     }
 
     .item-title { font-weight: 800; font-size: 0.98rem; }
-    .item-meta { color: var(--muted); font-size: 0.85rem; margin-top: 3px; }
+    .item-sub { color: var(--muted); font-size: 0.84rem; margin-top: 3px; }
     .item-price { color: var(--accent); font-weight: 800; margin-top: 6px; font-size: 0.94rem; }
 
-    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .item-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .qty-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px 10px;
+    }
 
     .qty-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
       font-weight: 800;
       cursor: pointer;
     }
 
+    .qty-num { font-weight: 800; min-width: 18px; text-align: center; }
+
     .remove-btn {
       background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.25);
+      padding: 6px 11px;
+      border-radius: 9px;
       font-family: inherit;
       font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .option-group {
+    .delivery-status-box {
       margin-top: 16px;
-      padding-top: 14px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 14px;
     }
 
-    .option-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+    .delivery-lines { display: grid; gap: 6px; font-size: 0.88rem; }
+    .delivery-line { display: flex; align-items: center; gap: 8px; }
+    .line-label { color: var(--muted); font-weight: 700; }
+    .line-val { font-weight: 800; }
+    .line-val.warn { color: var(--accent); }
+    .line-val.ok { color: #4ade80; }
 
-    .choice-btn {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 14px;
-      border-radius: 10px;
+    .time-select-btn {
+      background: transparent;
+      color: var(--accent);
+      border: 1.5px solid var(--accent);
+      padding: 10px 18px;
+      border-radius: 12px;
       font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       transition: 0.15s ease;
     }
 
-    .choice-btn.active {
+    .time-select-btn:hover,
+    .time-select-btn.selected {
+      background: var(--accent-soft);
+    }
+
+    .slots-panel {
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .slots-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+    }
+
+    .slot-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .slot-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
@@ -175,11 +256,43 @@
       border-radius: 12px;
       padding: 12px 14px;
       color: var(--muted);
-      font-size: 0.86rem;
-      margin-bottom: 16px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
     }
 
-    .section-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; }
+    .payment-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .payment-grid { grid-template-columns: 1fr; }
+    }
+
+    .pay-card {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: 0.15s ease;
+    }
+
+    .pay-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .pay-title { font-size: 0.96rem; font-weight: 900; }
+    .pay-card.active .pay-title { color: var(--accent); }
+    .pay-desc { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
 
     .form-grid {
       display: grid;
@@ -189,7 +302,7 @@
 
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 0.85rem; color: var(--muted); font-weight: 700; }
+    .field label { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
 
     .field input, .field textarea {
       width: 100%;
@@ -199,7 +312,7 @@
       padding: 10px 12px;
       color: var(--text);
       font-family: inherit;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
 
     .summary-row {
@@ -207,51 +320,22 @@
       align-items: center;
       justify-content: space-between;
       padding: 8px 0;
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
 
     .summary-row.total {
       border-top: 1px solid var(--border);
       margin-top: 8px;
       padding-top: 12px;
-      font-size: 1.08rem;
+      font-size: 1.06rem;
       font-weight: 900;
     }
 
     .summary-row.total span:last-child { color: var(--accent); }
 
-    .actions-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 14px;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
     .status-msg {
       margin-top: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--accent);
     }
@@ -265,7 +349,7 @@
     }
 
     .order-result h2 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: #4ade80;
       margin-bottom: 8px;
     }
@@ -273,7 +357,7 @@
     .order-meta {
       font-size: 0.9rem;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .sticky-bar {
@@ -294,8 +378,20 @@
       gap: 12px;
     }
 
-    .sticky-label { font-size: 0.8rem; color: var(--muted); }
-    .sticky-amount { font-size: 1.08rem; font-weight: 900; color: var(--accent); }
+    .sticky-label { font-size: 0.78rem; color: var(--muted); }
+    .sticky-amount { font-size: 1.06rem; font-weight: 900; color: var(--accent); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
 
     .empty-box {
       background: var(--surface);
@@ -316,11 +412,6 @@
       border-radius: 10px;
       font-weight: 700;
     }
-
-    @media (max-width: 560px) {
-      .cart-item { grid-template-columns: 72px 1fr; }
-      .qty-controls { grid-column: 1 / -1; justify-content: flex-end; }
-    }
   </style>
 </head>
 <body>
@@ -335,7 +426,6 @@
   </header>
 
   <main class="container">
-    <h1>سبد خرید شما</h1>
     <div id="cartContainer"></div>
     <div id="orderConfirmation"></div>
   </main>
@@ -343,10 +433,10 @@
   <div class="sticky-bar" id="stickyBar" style="display: none;">
     <div class="container sticky-inner">
       <div>
-        <div class="sticky-label" id="stickyMethodLabel">پرداخت اینترنتی • مبلغ قابل پرداخت</div>
+        <div class="sticky-label" id="stickyLabel">مبلغ قابل پرداخت</div>
         <div class="sticky-amount" id="stickyTotal">۰ تومان</div>
       </div>
-      <button type="button" class="btn-primary" id="stickySubmitBtn">ادامه و پرداخت اینترنتی</button>
+      <button type="button" class="btn-primary" id="stickySubmitBtn">ثبت سفارش</button>
     </div>
   </div>
 
@@ -355,26 +445,31 @@
     const ORDERS_KEY = "matin_sport_orders";
 
     const ONLINE_GATEWAY_URL = "";
+    const SHIPPING_COST = 120000;
 
-    const SHIPPING_METHODS = {
-      standard: { label: "ارسال عادی", cost: 120000 },
-      express: { label: "ارسال فوری", cost: 120000 }
-    };
+    const DELIVERY_SLOTS = [
+      "فردا • بازه ۹ تا ۱۳",
+      "فردا • بازه ۱۳ تا ۱۷",
+      "فردا • بازه ۱۷ تا ۲۱",
+      "پس‌فردا • بازه ۹ تا ۱۳",
+      "پس‌فردا • بازه ۱۷ تا ۲۱"
+    ];
 
     const PAYMENT_METHODS = {
       online: {
-        label: "پرداخت اینترنتی",
-        cta: "ادامه و پرداخت اینترنتی",
-        note: "با انتخاب پرداخت اینترنتی، وارد مسیر پرداخت آنلاین می‌شوید."
+        title: "اینترنتی",
+        desc: "با همه کارت‌های بانکی",
+        cta: "پرداخت اینترنتی"
       },
       cod: {
-        label: "پرداخت درب منزل",
-        cta: "ثبت سفارش (پرداخت درب منزل)",
-        note: "سفارش شما ثبت می‌شود و مبلغ را هنگام تحویل کالا پرداخت خواهید کرد."
+        title: "پرداخت درب منزل",
+        desc: "تسویه هنگام تحویل سفارش",
+        cta: "ثبت سفارش (پرداخت درب منزل)"
       }
     };
 
-    let selectedShipping = "standard";
+    let selectedSlot = "";
+    let slotsOpen = false;
     let selectedPayment = "online";
     let customerDraft = { name: "", phone: "", address: "" };
 
@@ -413,17 +508,24 @@
 
     function getCustomerData() {
       snapshotForm();
-      const name = customerDraft.name.trim();
-      const phone = toEnDigits(customerDraft.phone.trim());
-      const address = customerDraft.address.trim();
-      return { name, phone, address };
+      return {
+        name: customerDraft.name.trim(),
+        phone: toEnDigits(customerDraft.phone.trim()),
+        address: customerDraft.address.trim()
+      };
     }
 
-    function validateCustomer(customer) {
+    function validateBeforeSubmit(customer) {
       const statusEl = document.getElementById("statusMsg");
+      if (!selectedSlot) {
+        slotsOpen = true;
+        render();
+        const nextStatus = document.getElementById("statusMsg");
+        if (nextStatus) nextStatus.textContent = "لطفاً ابتدا زمان ارسال را انتخاب کنید.";
+        return false;
+      }
       if (!customer.name || !customer.phone || !customer.address) {
         if (statusEl) statusEl.textContent = "لطفاً نام و نام خانوادگی، شماره موبایل و آدرس کامل را وارد کنید.";
-        alert("لطفاً نام و نام خانوادگی، شماره موبایل و آدرس کامل را وارد کنید.");
         return false;
       }
       if (statusEl) statusEl.textContent = "";
@@ -444,10 +546,11 @@
           <h2>${escapeHtml(order.heading)}</h2>
           <div class="order-meta">
             <strong>کد سفارش:</strong> ${toFaDigits(order.code)} •
-            <strong>شیوه پرداخت:</strong> ${escapeHtml(order.paymentLabel)} •
+            <strong>زمان ارسال:</strong> ${escapeHtml(order.deliverySlot)} •
+            <strong>روش پرداخت:</strong> ${escapeHtml(order.paymentTitle)} •
             <strong>مبلغ:</strong> ${formatPrice(order.payable)}
           </div>
-          <p class="shipment-sub">
+          <p class="item-sub">
             گیرنده: ${escapeHtml(order.customer.name)} (${toFaDigits(order.customer.phone)}) —
             آدرس: ${escapeHtml(order.customer.address)}
           </p>
@@ -455,22 +558,21 @@
       `;
     }
 
-    function handleCheckout(cart) {
+    function handleSubmit(cart) {
       const customer = getCustomerData();
-      if (!validateCustomer(customer)) return;
+      if (!validateBeforeSubmit(customer)) return;
 
       const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-      const shippingInfo = SHIPPING_METHODS[selectedShipping] || SHIPPING_METHODS.standard;
-      const shippingCost = Number(shippingInfo.cost || 0);
-      const payable = itemsTotal + shippingCost;
-      const paymentInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
+      const payable = itemsTotal + SHIPPING_COST;
+      const payInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
       const orderCode = `MS-${Date.now().toString().slice(-6)}`;
 
       const orderRecord = {
         code: orderCode,
+        deliverySlot: selectedSlot,
+        shippingCost: SHIPPING_COST,
         paymentType: selectedPayment,
-        paymentLabel: paymentInfo.label,
-        shippingLabel: shippingInfo.label,
+        paymentTitle: payInfo.title,
         payable,
         customer,
         items: cart,
@@ -488,7 +590,7 @@
 
       saveOrderRecord({
         ...orderRecord,
-        status: selectedPayment === "online" ? "online_demo_ready" : "cod_confirmed"
+        status: selectedPayment === "online" ? "online_ready" : "cod_confirmed"
       });
 
       localStorage.setItem(CART_KEY, "[]");
@@ -498,7 +600,7 @@
         ...orderRecord,
         heading:
           selectedPayment === "online"
-            ? "درخواست پرداخت اینترنتی آماده شد"
+            ? "درخواست پرداخت اینترنتی ثبت شد"
             : "سفارش شما با پرداخت درب منزل ثبت شد"
       });
     }
@@ -521,23 +623,24 @@
 
       const totalCount = cart.reduce((sum, item) => sum + Number(item.qty), 0);
       const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-      const shippingInfo = SHIPPING_METHODS[selectedShipping] || SHIPPING_METHODS.standard;
-      const shippingCost = Number(shippingInfo.cost || 0);
-      const payable = itemsTotal + shippingCost;
-      const paymentInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
+      const payable = itemsTotal + SHIPPING_COST;
+      const payInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
+      const submitBtnText = selectedSlot ? payInfo.cta : "زمان ارسال تعیین کنید";
 
-      document.getElementById("stickyMethodLabel").textContent = `${paymentInfo.label} • مبلغ قابل پرداخت`;
+      document.getElementById("stickyLabel").textContent = `${payInfo.title} • مبلغ قابل پرداخت`;
       document.getElementById("stickyTotal").textContent = formatPrice(payable);
-      document.getElementById("stickySubmitBtn").textContent = paymentInfo.cta;
+      document.getElementById("stickySubmitBtn").textContent = submitBtnText;
 
       container.innerHTML = `
+        <div class="block-title">شیوه و زمان ارسال</div>
         <div class="card">
-          <div class="shipment-head">
-            <div>
-              <div class="shipment-title">مرسوله ۱ از ۱</div>
-              <div class="shipment-sub">${escapeHtml(shippingInfo.label)} • ${toFaDigits(totalCount)} کالا</div>
-            </div>
-            <div class="shipment-sub">هزینه ارسال: ${formatPrice(shippingCost)}</div>
+          <div class="shipment-top">
+            <div class="shipment-title">مرسوله ۱ از ۱</div>
+          </div>
+          <div class="shipment-meta">
+            <span>🚚 ارسال عادی</span>
+            <span>•</span>
+            <span>${toFaDigits(totalCount)} کالا</span>
           </div>
 
           <div class="cart-list">
@@ -546,76 +649,36 @@
                 <img src="${escapeHtml(item.image || "1000026499.jpg")}" alt="${escapeHtml(item.name)}" />
                 <div>
                   <div class="item-title">${escapeHtml(item.name)}</div>
-                  <div class="item-meta">سایز: ${toFaDigits(item.size)}</div>
+                  <div class="item-sub">سایز: ${toFaDigits(item.size)}</div>
                   <div class="item-price">${formatPrice(Number(item.price) * Number(item.qty))}</div>
-                </div>
-                <div class="qty-controls">
-                  <button type="button" class="qty-btn" data-action="dec" data-index="${idx}">−</button>
-                  <span>${toFaDigits(item.qty)}</span>
-                  <button type="button" class="qty-btn" data-action="inc" data-index="${idx}">+</button>
-                  <button type="button" class="remove-btn" data-action="del" data-index="${idx}">حذف</button>
+                  <div class="item-actions">
+                    <div class="qty-pill">
+                      <button type="button" class="qty-btn" data-action="inc" data-index="${idx}">+</button>
+                      <span class="qty-num">${toFaDigits(item.qty)}</span>
+                      <button type="button" class="qty-btn" data-action="dec" data-index="${idx}">−</button>
+                    </div>
+                    <button type="button" class="remove-btn" data-action="del" data-index="${idx}">🗑 حذف</button>
+                  </div>
                 </div>
               </div>
             `).join("")}
           </div>
 
-          <div class="option-group">
-            <div class="shipment-sub">شیوه ارسال را انتخاب کنید:</div>
-            <div class="option-buttons">
-              <button type="button" class="choice-btn ${selectedShipping === "standard" ? "active" : ""}" data-ship="standard">ارسال عادی</button>
-              <button type="button" class="choice-btn ${selectedShipping === "express" ? "active" : ""}" data-ship="express">ارسال فوری</button>
+          <div class="delivery-status-box">
+            <div class="delivery-lines">
+              <div class="delivery-line">
+                <span class="line-label">زمان ارسال:</span>
+                <span class="line-val ${selectedSlot ? "ok" : "warn"}">${selectedSlot ? escapeHtml(selectedSlot) : "انتخاب نشده"}</span>
+              </div>
+              <div class="delivery-line">
+                <span class="line-label">هزینه ارسال:</span>
+                <span class="line-val">${formatPrice(SHIPPING_COST)}</span>
+              </div>
             </div>
+            <button type="button" class="time-select-btn ${selectedSlot ? "selected" : ""}" id="toggleSlotsBtn">
+              ${selectedSlot ? "تغییر زمان ارسال" : "انتخاب زمان ارسال"}
+            </button>
           </div>
 
-          <div class="option-group">
-            <div class="shipment-sub">شیوه پرداخت را انتخاب کنید:</div>
-            <div class="option-buttons">
-              <button type="button" class="choice-btn ${selectedPayment === "online" ? "active" : ""}" data-pay="online">پرداخت اینترنتی</button>
-              <button type="button" class="choice-btn ${selectedPayment === "cod" ? "active" : ""}" data-pay="cod">پرداخت درب منزل</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="info-note">${escapeHtml(paymentInfo.note)}</div>
-
-        <div class="card">
-          <div class="section-title">اطلاعات تحویل سفارش</div>
-          <div class="form-grid">
-            <div class="field">
-              <label for="custName">نام و نام خانوادگی</label>
-              <input type="text" id="custName" placeholder="نام و نام خانوادگی" value="${escapeHtml(customerDraft.name)}" />
-            </div>
-            <div class="field">
-              <label for="custPhone">شماره موبایل</label>
-              <input type="tel" id="custPhone" placeholder="۰۹۱۲..." value="${escapeHtml(customerDraft.phone)}" />
-            </div>
-            <div class="field full">
-              <label for="custAddress">آدرس کامل پستی</label>
-              <textarea id="custAddress" rows="2" placeholder="شهر، خیابان، کوچه، پلاک و کد پستی...">${escapeHtml(customerDraft.address)}</textarea>
-            </div>
-          </div>
-          <div class="status-msg" id="statusMsg"></div>
-        </div>
-
-        <div class="card">
-          <div class="summary-row">
-            <span>قیمت کالا (${toFaDigits(totalCount)} کالا)</span>
-            <span>${formatPrice(itemsTotal)}</span>
-          </div>
-          <div class="summary-row">
-            <span>شیوه پرداخت</span>
-            <span>${escapeHtml(paymentInfo.label)}</span>
-          </div>
-          <div class="summary-row">
-            <span>هزینه ارسال</span>
-            <span>${formatPrice(shippingCost)}</span>
-          </div>
-          <div class="summary-row total">
-            <span>مبلغ قابل پرداخت</span>
-            <span>${formatPrice(payable)}</span>
-          </div>
-
-          <div class="actions-row">
-            <button type="button" class="btn-primary" id="checkoutBtn">${escapeHtml(paymentInfo.cta)}</button>
-            <button type="button" class="btn-secondary" id="clearCartBtn">خالی کردن سبد</button>
-          </di
+          ${slotsOpen ? `
+            <div c
