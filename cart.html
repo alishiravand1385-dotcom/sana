@@ -16,6 +16,8 @@
       --muted: #9aa4b2;
       --accent: #ff4d1a;
       --accent-soft: rgba(255, 77, 26, 0.14);
+      --ok: #22c55e;
+      --ok-soft: rgba(34, 197, 94, 0.14);
       --border: rgba(255, 255, 255, 0.08);
       --radius: 16px;
     }
@@ -27,7 +29,7 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     .container { width: min(920px, 92%); margin-inline: auto; }
@@ -135,7 +137,7 @@
       cursor: pointer;
     }
 
-    .shipping-box {
+    .option-group {
       margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
@@ -146,21 +148,22 @@
       gap: 12px;
     }
 
-    .shipping-options { display: flex; gap: 8px; flex-wrap: wrap; }
+    .option-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
 
-    .ship-btn {
+    .choice-btn {
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 14px;
+      padding: 9px 14px;
       border-radius: 10px;
       font-family: inherit;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
+      transition: 0.15s ease;
     }
 
-    .ship-btn.active {
+    .choice-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
@@ -228,7 +231,7 @@
       background: var(--accent);
       color: #fff;
       border: none;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 12px;
       font-family: inherit;
       font-weight: 800;
@@ -251,6 +254,26 @@
       font-size: 0.88rem;
       font-weight: 700;
       color: var(--accent);
+    }
+
+    .order-result {
+      background: var(--ok-soft);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 16px;
+    }
+
+    .order-result h2 {
+      font-size: 1.12rem;
+      color: #4ade80;
+      margin-bottom: 8px;
+    }
+
+    .order-meta {
+      font-size: 0.9rem;
+      color: var(--text);
+      margin-bottom: 12px;
     }
 
     .sticky-bar {
@@ -314,41 +337,65 @@
   <main class="container">
     <h1>سبد خرید شما</h1>
     <div id="cartContainer"></div>
+    <div id="orderConfirmation"></div>
   </main>
 
   <div class="sticky-bar" id="stickyBar" style="display: none;">
     <div class="container sticky-inner">
       <div>
-        <div class="sticky-label">مبلغ قابل پرداخت</div>
+        <div class="sticky-label" id="stickyMethodLabel">پرداخت اینترنتی • مبلغ قابل پرداخت</div>
         <div class="sticky-amount" id="stickyTotal">۰ تومان</div>
       </div>
-      <button type="button" class="btn-primary" id="stickySubmitBtn">ثبت سفارش در واتساپ</button>
+      <button type="button" class="btn-primary" id="stickySubmitBtn">ادامه و پرداخت اینترنتی</button>
     </div>
   </div>
 
   <script>
     const CART_KEY = "matin_sport_cart";
+    const ORDERS_KEY = "matin_sport_orders";
 
-    // شماره واتساپ فروشنده بدون صفر اول و با کد کشور (مثلاً 989123456789)
-    const WHATSAPP_NUMBER = "989120000000";
+    const ONLINE_GATEWAY_URL = "";
 
-    // اختیاری: توکن ربات تلگرام و Chat ID برای ارسال مستقیم
-    const TELEGRAM_BOT_TOKEN = "";
-    const TELEGRAM_CHAT_ID = "";
-
-    // هزینه ارسال بر اساس روش انتخاب‌شده (تومان)
     const SHIPPING_METHODS = {
-      standard: { label: "ارسال عادی", cost: 0 },
-      express: { label: "ارسال فوری", cost: 0 }
+      standard: { label: "ارسال عادی", cost: 120000 },
+      express: { label: "ارسال فوری", cost: 120000 }
+    };
+
+    const PAYMENT_METHODS = {
+      online: {
+        label: "پرداخت اینترنتی",
+        cta: "ادامه و پرداخت اینترنتی",
+        note: "با انتخاب پرداخت اینترنتی، وارد مسیر پرداخت آنلاین می‌شوید."
+      },
+      cod: {
+        label: "پرداخت درب منزل",
+        cta: "ثبت سفارش (پرداخت درب منزل)",
+        note: "سفارش شما ثبت می‌شود و مبلغ را هنگام تحویل کالا پرداخت خواهید کرد."
+      }
     };
 
     let selectedShipping = "standard";
+    let selectedPayment = "online";
+    let customerDraft = { name: "", phone: "", address: "" };
 
+    const faMap = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9", "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
+    const toEnDigits = (s) => String(s || "").replace(/[۰-۹٠-٩]/g, (ch) => faMap[ch] || ch);
     const toFaDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     const formatPrice = (n) => `${toFaDigits(Number(n || 0).toLocaleString("en-US"))} تومان`;
+    const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
     const container = document.getElementById("cartContainer");
+    const confirmationBox = document.getElementById("orderConfirmation");
     const stickyBar = document.getElementById("stickyBar");
+
+    function snapshotForm() {
+      const nameEl = document.getElementById("custName");
+      const phoneEl = document.getElementById("custPhone");
+      const addressEl = document.getElementById("custAddress");
+      if (nameEl) customerDraft.name = nameEl.value;
+      if (phoneEl) customerDraft.phone = phoneEl.value;
+      if (addressEl) customerDraft.address = addressEl.value;
+    }
 
     function getCart() {
       try {
@@ -359,78 +406,101 @@
     }
 
     function saveCart(cart) {
+      snapshotForm();
       localStorage.setItem(CART_KEY, JSON.stringify(cart));
       render();
     }
 
     function getCustomerData() {
-      const name = document.getElementById("custName")?.value.trim() || "";
-      const phone = document.getElementById("custPhone")?.value.trim() || "";
-      const address = document.getElementById("custAddress")?.value.trim() || "";
+      snapshotForm();
+      const name = customerDraft.name.trim();
+      const phone = toEnDigits(customerDraft.phone.trim());
+      const address = customerDraft.address.trim();
       return { name, phone, address };
     }
 
     function validateCustomer(customer) {
+      const statusEl = document.getElementById("statusMsg");
       if (!customer.name || !customer.phone || !customer.address) {
+        if (statusEl) statusEl.textContent = "لطفاً نام و نام خانوادگی، شماره موبایل و آدرس کامل را وارد کنید.";
         alert("لطفاً نام و نام خانوادگی، شماره موبایل و آدرس کامل را وارد کنید.");
         return false;
       }
+      if (statusEl) statusEl.textContent = "";
       return true;
     }
 
-    function buildOrderText(cart, customer) {
+    function saveOrderRecord(order) {
+      try {
+        const list = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+        list.unshift(order);
+        localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    function renderConfirmation(order) {
+      confirmationBox.innerHTML = `
+        <div class="order-result">
+          <h2>${escapeHtml(order.heading)}</h2>
+          <div class="order-meta">
+            <strong>کد سفارش:</strong> ${toFaDigits(order.code)} •
+            <strong>شیوه پرداخت:</strong> ${escapeHtml(order.paymentLabel)} •
+            <strong>مبلغ:</strong> ${formatPrice(order.payable)}
+          </div>
+          <p class="shipment-sub">
+            گیرنده: ${escapeHtml(order.customer.name)} (${toFaDigits(order.customer.phone)}) —
+            آدرس: ${escapeHtml(order.customer.address)}
+          </p>
+        </div>
+      `;
+    }
+
+    function handleCheckout(cart) {
+      const customer = getCustomerData();
+      if (!validateCustomer(customer)) return;
+
       const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
       const shippingInfo = SHIPPING_METHODS[selectedShipping] || SHIPPING_METHODS.standard;
       const shippingCost = Number(shippingInfo.cost || 0);
       const payable = itemsTotal + shippingCost;
+      const paymentInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
+      const orderCode = `MS-${Date.now().toString().slice(-6)}`;
 
-      const lines = cart.map((item, idx) =>
-        `${toFaDigits(idx + 1)}. ${item.name} | سایز: ${toFaDigits(item.size)} | تعداد: ${toFaDigits(item.qty)} | قیمت: ${formatPrice(Number(item.price) * Number(item.qty))}`
-      );
+      const orderRecord = {
+        code: orderCode,
+        paymentType: selectedPayment,
+        paymentLabel: paymentInfo.label,
+        shippingLabel: shippingInfo.label,
+        payable,
+        customer,
+        items: cart,
+        createdAt: new Date().toISOString()
+      };
 
-      return [
-        "🛍 سفارش جدید - متین اسپرت",
-        "------------------------",
-        ...lines,
-        "------------------------",
-        `📦 شیوه ارسال: ${shippingInfo.label}`,
-        `🚚 هزینه ارسال: ${shippingCost === 0 ? "رایگان / هماهنگی" : formatPrice(shippingCost)}`,
-        `💰 مبلغ قابل پرداخت: ${formatPrice(payable)}`,
-        "------------------------",
-        `👤 مشتری: ${customer.name}`,
-        `📱 موبایل: ${toFaDigits(customer.phone)}`,
-        `📍 آدرس: ${customer.address}`
-      ].join("\n");
-    }
-
-    function sendToWhatsApp(cart) {
-      const customer = getCustomerData();
-      if (!validateCustomer(customer)) return;
-      const text = buildOrderText(cart, customer);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
-    }
-
-    async function sendToTelegram(cart) {
-      const customer = getCustomerData();
-      if (!validateCustomer(customer)) return;
-      const text = buildOrderText(cart, customer);
-      const statusEl = document.getElementById("statusMsg");
-
-      if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
-        try {
-          const res = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ chat_id: TELEGRAM_CHAT_ID, text })
-          });
-          if (res.ok && statusEl) {
-            statusEl.textContent = "سفارش با موفقیت به تلگرام ارسال شد.";
-            return;
-          }
-        } catch {}
+      if (selectedPayment === "online" && ONLINE_GATEWAY_URL) {
+        saveOrderRecord({ ...orderRecord, status: "pending_gateway" });
+        const url = new URL(ONLINE_GATEWAY_URL, window.location.href);
+        url.searchParams.set("order", orderCode);
+        url.searchParams.set("amount", String(payable));
+        window.location.href = url.toString();
+        return;
       }
 
-      window.open(`https://t.me/share/url?url=${encodeURIComponent("متین اسپرت")}&text=${encodeURIComponent(text)}`, "_blank");
+      saveOrderRecord({
+        ...orderRecord,
+        status: selectedPayment === "online" ? "online_demo_ready" : "cod_confirmed"
+      });
+
+      localStorage.setItem(CART_KEY, "[]");
+      render();
+
+      renderConfirmation({
+        ...orderRecord,
+        heading:
+          selectedPayment === "online"
+            ? "درخواست پرداخت اینترنتی آماده شد"
+            : "سفارش شما با پرداخت درب منزل ثبت شد"
+      });
     }
 
     function render() {
@@ -446,6 +516,7 @@
         return;
       }
 
+      confirmationBox.innerHTML = "";
       stickyBar.style.display = "block";
 
       const totalCount = cart.reduce((sum, item) => sum + Number(item.qty), 0);
@@ -453,25 +524,28 @@
       const shippingInfo = SHIPPING_METHODS[selectedShipping] || SHIPPING_METHODS.standard;
       const shippingCost = Number(shippingInfo.cost || 0);
       const payable = itemsTotal + shippingCost;
+      const paymentInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
 
+      document.getElementById("stickyMethodLabel").textContent = `${paymentInfo.label} • مبلغ قابل پرداخت`;
       document.getElementById("stickyTotal").textContent = formatPrice(payable);
+      document.getElementById("stickySubmitBtn").textContent = paymentInfo.cta;
 
       container.innerHTML = `
         <div class="card">
           <div class="shipment-head">
             <div>
               <div class="shipment-title">مرسوله ۱ از ۱</div>
-              <div class="shipment-sub">${shippingInfo.label} • ${toFaDigits(totalCount)} کالا</div>
+              <div class="shipment-sub">${escapeHtml(shippingInfo.label)} • ${toFaDigits(totalCount)} کالا</div>
             </div>
-            <div class="shipment-sub">هزینه ارسال: ${shippingCost === 0 ? "رایگان / هماهنگی" : formatPrice(shippingCost)}</div>
+            <div class="shipment-sub">هزینه ارسال: ${formatPrice(shippingCost)}</div>
           </div>
 
           <div class="cart-list">
             ${cart.map((item, idx) => `
               <div class="cart-item">
-                <img src="${item.image || "mercurial-superfly-10-side.jpg"}" alt="${item.name}" />
+                <img src="${escapeHtml(item.image || "1000026499.jpg")}" alt="${escapeHtml(item.name)}" />
                 <div>
-                  <div class="item-title">${item.name}</div>
+                  <div class="item-title">${escapeHtml(item.name)}</div>
                   <div class="item-meta">سایز: ${toFaDigits(item.size)}</div>
                   <div class="item-price">${formatPrice(Number(item.price) * Number(item.qty))}</div>
                 </div>
@@ -485,33 +559,39 @@
             `).join("")}
           </div>
 
-          <div class="shipping-box">
+          <div class="option-group">
             <div class="shipment-sub">شیوه ارسال را انتخاب کنید:</div>
-            <div class="shipping-options">
-              <button type="button" class="ship-btn ${selectedShipping === "standard" ? "active" : ""}" data-ship="standard">ارسال عادی</button>
-              <button type="button" class="ship-btn ${selectedShipping === "express" ? "active" : ""}" data-ship="express">ارسال فوری</button>
+            <div class="option-buttons">
+              <button type="button" class="choice-btn ${selectedShipping === "standard" ? "active" : ""}" data-ship="standard">ارسال عادی</button>
+              <button type="button" class="choice-btn ${selectedShipping === "express" ? "active" : ""}" data-ship="express">ارسال فوری</button>
+            </div>
+          </div>
+
+          <div class="option-group">
+            <div class="shipment-sub">شیوه پرداخت را انتخاب کنید:</div>
+            <div class="option-buttons">
+              <button type="button" class="choice-btn ${selectedPayment === "online" ? "active" : ""}" data-pay="online">پرداخت اینترنتی</button>
+              <button type="button" class="choice-btn ${selectedPayment === "cod" ? "active" : ""}" data-pay="cod">پرداخت درب منزل</button>
             </div>
           </div>
         </div>
 
-        <div class="info-note">
-          پس از ثبت سفارش، جزئیات دقیق ارسال و تسویه توسط فروشگاه متین اسپرت با شما هماهنگ می‌شود.
-        </div>
+        <div class="info-note">${escapeHtml(paymentInfo.note)}</div>
 
         <div class="card">
           <div class="section-title">اطلاعات تحویل سفارش</div>
           <div class="form-grid">
             <div class="field">
               <label for="custName">نام و نام خانوادگی</label>
-              <input type="text" id="custName" placeholder="نام و نام خانوادگی" />
+              <input type="text" id="custName" placeholder="نام و نام خانوادگی" value="${escapeHtml(customerDraft.name)}" />
             </div>
             <div class="field">
               <label for="custPhone">شماره موبایل</label>
-              <input type="tel" id="custPhone" placeholder="۰۹۱۲..." />
+              <input type="tel" id="custPhone" placeholder="۰۹۱۲..." value="${escapeHtml(customerDraft.phone)}" />
             </div>
             <div class="field full">
               <label for="custAddress">آدرس کامل پستی</label>
-              <textarea id="custAddress" rows="2" placeholder="شهر، خیابان، کوچه، پلاک و کد پستی..."></textarea>
+              <textarea id="custAddress" rows="2" placeholder="شهر، خیابان، کوچه، پلاک و کد پستی...">${escapeHtml(customerDraft.address)}</textarea>
             </div>
           </div>
           <div class="status-msg" id="statusMsg"></div>
@@ -523,8 +603,12 @@
             <span>${formatPrice(itemsTotal)}</span>
           </div>
           <div class="summary-row">
+            <span>شیوه پرداخت</span>
+            <span>${escapeHtml(paymentInfo.label)}</span>
+          </div>
+          <div class="summary-row">
             <span>هزینه ارسال</span>
-            <span>${shippingCost === 0 ? "رایگان / هماهنگی" : formatPrice(shippingCost)}</span>
+            <span>${formatPrice(shippingCost)}</span>
           </div>
           <div class="summary-row total">
             <span>مبلغ قابل پرداخت</span>
@@ -532,43 +616,6 @@
           </div>
 
           <div class="actions-row">
-            <button type="button" class="btn-primary" id="waBtn">ارسال سفارش در واتساپ</button>
-            <button type="button" class="btn-secondary" id="tgBtn">ارسال به تلگرام</button>
-          </div>
-        </div>
-      `;
-
-      document.querySelectorAll("[data-ship]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          selectedShipping = btn.dataset.ship;
-          render();
-        });
-      });
-
-      document.getElementById("waBtn").addEventListener("click", () => sendToWhatsApp(cart));
-      document.getElementById("tgBtn").addEventListener("click", () => sendToTelegram(cart));
-      document.getElementById("stickySubmitBtn").onclick = () => sendToWhatsApp(cart);
-    }
-
-    container.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-action]");
-      if (!btn) return;
-      const idx = Number(btn.dataset.index);
-      const action = btn.dataset.action;
-      const cart = getCart();
-      if (!cart[idx]) return;
-
-      if (action === "inc") cart[idx].qty += 1;
-      if (action === "dec") {
-        cart[idx].qty -= 1;
-        if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      }
-      if (action === "del") cart.splice(idx, 1);
-
-      saveCart(cart);
-    });
-
-    render();
-  </script>
-</body>
-</html>
+            <button type="button" class="btn-primary" id="checkoutBtn">${escapeHtml(paymentInfo.cta)}</button>
+            <button type="button" class="btn-secondary" id="clearCartBtn">خالی کردن سبد</button>
+          </di
