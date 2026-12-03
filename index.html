@@ -253,7 +253,7 @@
         <span class="brand-name">متین اسپرت</span>
         <span class="brand-slogan">با ما بدرخش</span>
       </a>
-      <a href="cart.html" class="cart-link">
+      <a href="cart.html" class="cart-link" id="headerCartLink">
         <span>سبد خرید</span>
         <span class="cart-count" id="headerCartCount">۰</span>
       </a>
@@ -268,7 +268,7 @@
   <div class="sticky-bar">
     <div class="container sticky-inner">
       <div class="sticky-text" id="stickyCartSummary">سبد خرید خالی است</div>
-      <a href="cart.html" class="sticky-btn">مشاهده سبد و پرداخت</a>
+      <a href="cart.html" class="sticky-btn" id="stickyCartLink">مشاهده سبد و پرداخت</a>
     </div>
   </div>
 
@@ -306,24 +306,55 @@
     let activeProductIndex = 0;
     let selectedSize = PRODUCTS[0].sizes[1] || PRODUCTS[0].sizes[0];
     let activeImageIndex = 0;
+    let memoryCart = [];
 
     const toFaDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     const formatPrice = (n) => `${toFaDigits(Number(n || 0).toLocaleString("en-US"))} تومان`;
     const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
-    function getCart() {
+    function readHashCart() {
       try {
-        const raw = window.localStorage ? window.localStorage.getItem(CART_KEY) : "[]";
-        const parsed = JSON.parse(raw || "[]");
-        return Array.isArray(parsed) ? parsed : [];
+        const hash = window.location.hash || "";
+        const match = hash.match(/cart=([^&]+)/);
+        if (!match) return null;
+        const parsed = JSON.parse(decodeURIComponent(match[1]));
+        return Array.isArray(parsed) ? parsed : null;
       } catch {
-        return [];
+        return null;
       }
     }
 
+    function getCart() {
+      const fromHash = readHashCart();
+      if (fromHash && fromHash.length) {
+        memoryCart = fromHash;
+        return fromHash;
+      }
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(CART_KEY) : "";
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length) {
+            memoryCart = parsed;
+            return parsed;
+          }
+        }
+      } catch {}
+      return memoryCart;
+    }
+
+    function buildCartUrl(cart) {
+      if (!cart || !cart.length) return "cart.html";
+      return `cart.html#cart=${encodeURIComponent(JSON.stringify(cart))}`;
+    }
+
     function saveCart(cart) {
+      memoryCart = cart;
       try {
         if (window.localStorage) window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch {}
+      try {
+        window.history.replaceState(null, "", `#cart=${encodeURIComponent(JSON.stringify(cart))}`);
       } catch {}
       updateCartUI();
     }
@@ -332,8 +363,14 @@
       const cart = getCart();
       const count = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
       const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0);
+      const cartHref = buildCartUrl(cart);
 
       document.getElementById("headerCartCount").textContent = toFaDigits(count);
+      document.getElementById("headerCartLink").href = cartHref;
+      document.getElementById("stickyCartLink").href = cartHref;
+      const goCartBtn = document.getElementById("goCartBtn");
+      if (goCartBtn) goCartBtn.href = cartHref;
+
       document.getElementById("stickyCartSummary").textContent = count
         ? `${toFaDigits(count)} کالا در سبد • جمع کالا: ${formatPrice(total)}`
         : "سبد خرید خالی است";
@@ -363,6 +400,7 @@
       const product = PRODUCTS[activeProductIndex] || PRODUCTS[0];
       const section = document.getElementById("productSection");
       const currentImg = product.images[activeImageIndex] || product.images[0];
+      const cartHref = buildCartUrl(getCart());
 
       section.innerHTML = `
         <div>
@@ -395,7 +433,7 @@
 
           <div class="actions">
             <button type="button" class="btn-add" id="addToCartBtn">افزودن به سبد خرید</button>
-            <a href="cart.html" class="btn-go-cart">رفتن به سبد خرید</a>
+            <a href="${escapeHtml(cartHref)}" class="btn-go-cart" id="goCartBtn">رفتن به سبد خرید</a>
           </div>
           <div class="feedback" id="addFeedback"></div>
         </div>
@@ -416,7 +454,7 @@
       });
 
       document.getElementById("addToCartBtn").addEventListener("click", () => {
-        const cart = getCart();
+        const cart = getCart().slice();
         const existingIndex = cart.findIndex((item) => item.id === product.id && Number(item.size) === Number(selectedSize));
 
         if (existingIndex > -1) {
