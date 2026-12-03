@@ -487,7 +487,7 @@
           currentFilter === "all" || p.category.split(" ").includes(currentFilter);
         if (!matchesFilter) return false;
         if (!q) return true;
-        const haystack = toEnDigits(`${p.name} ${p.tag} ${p.keywords} ${p.sizes.join(" ")}`).toLowerCase();
+        const haystack = toEnDigits(`${p.name}${p.tag} ${p.keywords}${p.sizes.join(" ")}`).toLowerCase();
         return haystack.includes(q);
       });
     }
@@ -498,8 +498,7 @@
       const countEl = document.getElementById("resultCount");
       const hintEl = document.getElementById("activeQueryHint");
 
-      countEl.textContent = `نمایش ${toFaDigits(list.length)} محصول`;
-      hintEl.textContent = currentQuery.trim() ? `برای «${currentQuery.trim()}»` : "";
+      countEl.textContent = `نمایش ${toFaDigits(list.length)} محصول`; hintEl.textContent = currentQuery.trim() ? `برای «${currentQuery.trim()}»` : "";
 
       if (!list.length) {
         container.innerHTML = `
@@ -581,95 +580,6 @@
           btn.addEventListener("click", () => {
             const idx = Number(btn.dataset.imgIndex);
             selectedImageIndexMap[pid] = idx;
-            const mainImg = document.getElementById(`main-img-${pid}`);
-            if (mainImg && product.images[idx]) {
-              mainImg.src = product.images[idx];
-            }
-            card.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-          });
-        });
-
-        card.querySelectorAll(".size-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const sz = Number(btn.dataset.size);
-            selectedSizeMap[pid] = sz;
-            card.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            card.querySelector(".price-label").textContent = `قیمت سایز ${toFaDigits(sz)}:`;
-            document.getElementById(`price-${pid}`).textContent = formatPrice(getProductPrice(product, sz));
-          });
-        });
-
-        card.querySelector(".add-btn").addEventListener("click", () => {
-          const size = selectedSizeMap[pid];
-          const price = getProductPrice(product, size);
-          const cart = getCart();
-          const chosenImage = product.images[selectedImageIndexMap[pid] || 0] || product.images[0];
-          const existing = cart.find((item) => item.id === product.id && Number(item.size) === Number(size));
-
-          if (existing) {
-            existing.qty += 1;
-            existing.price = price;
-          } else {
-            cart.push({
-              id: product.id,
-              name: product.name,
-              size,
-              price,
-              qty: 1,
-              image: chosenImage
-            });
-          }
-
-          localStorage.setItem(CART_KEY, JSON.stringify(cart));
-          updateBadges();
-
-          const toast = document.getElementById(`toast-${pid}`);
-          toast.textContent = `سایز ${toFaDigits(size)} به سبد خرید اضافه شد.`;
-          setTimeout(() => {
-            if (toast) toast.textContent = "";
-          }, 2200);
-        });
-      });
-    }
-
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearSearchBtn");
-
-    searchInput.addEventListener("input", (e) => {
-      currentQuery = e.target.value;
-      clearBtn.classList.toggle("visible", currentQuery.trim().length > 0);
-      renderProducts();
-    });
-
-    clearBtn.addEventListener("click", () => {
-      currentQuery = "";
-      searchInput.value = "";
-      clearBtn.classList.remove("visible");
-      renderProducts();
-    });
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        currentFilter = chip.dataset.filter;
-        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        renderProducts();
-      });
-    });
-
-    document.getElementById("navHomeBtn").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    window.addEventListener("pageshow", updateBadges);
-    window.addEventListener("storage", (e) => {
-      if (e.key === CART_KEY) updateBadges();
-    });
-
-    updateBadges();
-    renderProducts();
-  </script>
-</body>
-</html>
+            const mainImg = document.getElementById(`main-img-${pid}`); if (mainImg && product.images[idx]) { mainImg.src = product.images[idx]; } card.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active")); btn.classList.add("active"); }); });  card.querySelectorAll(".size-btn").forEach((btn) => { btn.addEventListener("click", () => { const sz = Number(btn.dataset.size); selectedSizeMap[pid] = sz; card.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active")); btn.classList.add("active"); card.querySelector(".price-label").textContent = `قیمت سایز ${toFaDigits(sz)}:`;
+            document.getElementById(`price-${pid}`).textContent = formatPrice(getProductPrice(product, sz)); }); });  card.querySelector(".add-btn").addEventListener("click", () => { const size = selectedSizeMap[pid]; const price = getProductPrice(product, size); const cart = getCart(); const chosenImage = product.images[selectedImageIndexMap[pid] \vert{}\vert{} 0] \vert{}\vert{} product.images[0]; const existing = cart.find((item) => item.id === product.id && Number(item.size) === Number(size));  if (existing) { existing.qty += 1; existing.price = price; } else { cart.push({ id: product.id, name: product.name, size, price, qty: 1, image: chosenImage }); }  localStorage.setItem(CART_KEY, JSON.stringify(cart)); updateBadges();  const toast = document.getElementById(`toast-${pid}`);
+          toast.textContent = `سایز ${toFaDigits(size)} به سبد خرید اضافه شد.`; setTimeout(() => { if (toast) toast.textContent = ""; }, 2200); }); }); }  const searchInput = document.getElementById("searchInput"); const clearBtn = document.getElementById("clearSearchBtn");  searchInput.addEventListener("input", (e) => { currentQuery = e.target.value; clearBtn.classList.toggle("visible", currentQuery.trim().length > 0); renderProducts(); });  clearBtn.addEventListener("click", () => { currentQuery = ""; searchInput.value = ""; clearBtn.classList.remove("visible"); renderProducts(); });  document.querySelectorAll(".chip").forEach((chip) => { chip.addEventListener("click", () => { currentFilter = chip.dataset.filter; document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active")); chip.classList.add("active"); renderProducts(); }); });  document.getElementById("navHomeBtn").addEventListener("click", () => { window.scrollTo({ top: 0, behavior: "smooth" }); });  window.addEventListener("pageshow", updateBadges); window.addEventListener("storage", (e) => { if (e.key === CART_KEY) updateBadges(); });  updateBadges(); renderProducts(); </script> </body> </html> ```  ---  ### ۲. کد کامل `cart.html`  ```html <!DOCTYPE html> <html lang="fa" dir="rtl"> <head> <meta charset="UTF-8" /> <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>سبد خرید و پرداخت \vert{} متین اسپرت</title> <link rel="preconnect" href="https://fonts.googleapis.com" /> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" /> <style> :root { --bg: #0b0d10; --surface: #13171d; --surface-2: #1b2028; --text: #f5f7fa; --muted: #9aa4b2; --accent: #ff4d1a; --accent-soft: rgba(255, 77, 26, 0.14); --ok: #22c55e; --ok-soft: rgba(34, 197, 94, 0.14); --border: rgba(255, 255, 255, 0.08); --radius: 16px; }  * { 
