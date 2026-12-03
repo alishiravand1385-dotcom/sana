@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متین اسپرت | فروشگاه تخصصی کفش ورزشی</title>
+  <title>متین اسپرت | با ما بدرخش</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
@@ -11,11 +11,12 @@
     :root {
       --bg: #f6f7f9;
       --surface: #ffffff;
-      --surface-2: #f1f3f6;
+      --surface-2: #f9fafb;
       --text: #1f2937;
       --muted: #6b7280;
       --accent: #e11d48;
       --accent-soft: #fff1f2;
+      --ok: #15803d;
       --border: #e5e7eb;
       --radius: 14px;
     }
@@ -27,228 +28,157 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      padding-bottom: 78px;
+      padding-bottom: 86px;
     }
 
-    .container { width: min(1040px, 92%); margin-inline: auto; }
+    .container { width: min(1080px, 92%); margin-inline: auto; }
 
     header {
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
       position: sticky;
       top: 0;
-      z-index: 25;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
     }
 
-    .top-bar {
+    .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      min-height: 66px;
+      min-height: 64px;
       gap: 12px;
     }
 
     .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--text); }
     .brand-name { font-size: 1.15rem; font-weight: 900; }
-    .brand-slogan { font-size: 0.74rem; color: var(--accent); font-weight: 700; }
+    .brand-slogan { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
 
     .cart-link {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      text-decoration: none;
-      color: var(--text);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-    }
-
-    .cart-badge {
       background: var(--accent);
       color: #fff;
-      font-size: 0.76rem;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 10px;
       font-weight: 800;
-      padding: 1px 7px;
+      font-size: 0.86rem;
+    }
+
+    .cart-count {
+      background: #fff;
+      color: var(--accent);
       border-radius: 999px;
-    }
-
-    .search-section {
-      padding: 12px 0;
-      border-top: 1px solid var(--border);
-    }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      align-items: center;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 14px;
-      gap: 10px;
-    }
-
-    .search-box:focus-within {
-      border-color: var(--accent);
-      background: var(--surface);
-    }
-
-    .search-icon { color: var(--accent); font-size: 1rem; user-select: none; }
-
-    .search-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: var(--text);
-      font-family: inherit;
-      font-size: 0.92rem;
-      padding: 7px 4px;
-    }
-
-    .search-input::placeholder { color: var(--muted); }
-
-    .clear-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 4px 10px;
-      font-family: inherit;
+      min-width: 22px;
+      height: 22px;
+      display: inline-grid;
+      place-items: center;
       font-size: 0.78rem;
-      cursor: pointer;
-      display: none;
+      font-weight: 900;
+      padding: 0 6px;
     }
 
-    .clear-btn.visible { display: inline-block; }
+    main { padding: 24px 0 36px; }
 
-    .chips-row {
+    .product-switcher {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 10px 0 2px;
-      scrollbar-width: none;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
     }
 
-    .chips-row::-webkit-scrollbar { display: none; }
-
-    .chip {
-      white-space: nowrap;
-      background: var(--surface-2);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 13px;
-      border-radius: 999px;
+    .switch-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 16px;
       font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
+      font-size: 0.88rem;
       cursor: pointer;
     }
 
-    .chip.active {
+    .switch-btn.active {
       background: var(--accent-soft);
       border-color: var(--accent);
       color: var(--accent);
-    }
-
-    main { padding: 22px 0 32px; }
-
-    .result-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
     }
 
     .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
     }
 
-    .product-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      border-radius: 10px;
+    @media (max-width: 780px) {
+      .product-card { grid-template-columns: 1fr; padding: 14px; gap: 16px; }
+    }
+
+    .main-img-wrap {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
       background: var(--surface-2);
-      display: block;
+      aspect-ratio: 1 / 1;
     }
 
-    .thumbs-row {
-      display: flex;
+    .main-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .thumbs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
+      margin-top: 10px;
     }
 
     .thumb-btn {
-      width: 54px;
-      height: 54px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
       background: var(--surface-2);
-      padding: 2px;
+      padding: 0;
       cursor: pointer;
-      flex: 0 0 auto;
+      aspect-ratio: 1 / 1;
     }
 
-    .thumb-btn.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
-    }
+    .thumb-btn.active { border-color: var(--accent); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .thumb-btn img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 6px;
-      display: block;
-    }
-
-    .product-tag {
+    .badge {
       display: inline-block;
-      width: fit-content;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
     }
 
-    .product-title { font-size: 1.05rem; font-weight: 900; }
+    .title { font-size: 1.35rem; font-weight: 900; margin-bottom: 8px; }
+    .price { font-size: 1.2rem; font-weight: 900; color: var(--accent); margin-bottom: 10px; }
+    .desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 16px; }
 
-    .sizes-label { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
+    .section-label { font-size: 0.88rem; font-weight: 800; margin-bottom: 8px; display: block; }
 
-    .sizes-list { display: flex; gap: 8px; flex-wrap: wrap; }
+    .sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 
     .size-btn {
       min-width: 44px;
-      height: 36px;
+      height: 38px;
       padding: 0 10px;
-      border-radius: 10px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
       font-family: inherit;
-      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
     }
@@ -259,416 +189,259 @@
       color: var(--accent);
     }
 
-    .price-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
 
-    .price-label { font-size: 0.82rem; color: var(--muted); font-weight: 700; }
-    .price-value { font-size: 1.08rem; font-weight: 900; color: var(--text); }
-
-    .add-btn {
-      width: 100%;
+    .btn-add {
+      flex: 1;
+      min-width: 180px;
       background: var(--accent);
       color: #fff;
       border: none;
       border-radius: 10px;
-      padding: 11px 16px;
+      padding: 12px 18px;
       font-family: inherit;
-      font-size: 0.9rem;
       font-weight: 800;
+      font-size: 0.92rem;
       cursor: pointer;
     }
 
-    .toast {
-      margin-top: 2px;
-      font-size: 0.82rem;
-      color: #15803d;
-      min-height: 20px;
-      font-weight: 700;
-    }
-
-    .empty-state {
-      background: var(--surface);
+    .btn-go-cart {
+      background: var(--surface-2);
+      color: var(--text);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .empty-state button {
-      margin-top: 12px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
       border-radius: 10px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 12px 16px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .bottom-nav {
+    .feedback { margin-top: 10px; font-size: 0.84rem; font-weight: 700; color: var(--ok); min-height: 22px; }
+
+    .sticky-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       background: var(--surface);
       border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      z-index: 30;
+      padding: 10px 0;
+      z-index: 25;
     }
 
-    .bottom-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 8px;
+    .sticky-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .sticky-text { font-size: 0.86rem; font-weight: 800; }
+
+    .sticky-btn {
+      background: var(--accent);
+      color: #fff;
       text-decoration: none;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-      gap: 2px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.86rem;
     }
-
-    .bottom-item.active { color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
-    <div class="container top-bar">
+    <div class="container nav">
       <a href="index.html" class="brand">
         <span class="brand-name">متین اسپرت</span>
         <span class="brand-slogan">با ما بدرخش</span>
       </a>
       <a href="cart.html" class="cart-link">
         <span>سبد خرید</span>
-        <span class="cart-badge" id="headerBadge">۰</span>
+        <span class="cart-count" id="headerCartCount">۰</span>
       </a>
-    </div>
-
-    <div class="container search-section">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input
-          type="search"
-          id="searchInput"
-          class="search-input"
-          placeholder="جستجو در متین اسپرت (مثلاً مرکیوریال، آدیداس، آبی، صورتی، ۴۰)..."
-          autocomplete="off"
-        />
-        <button type="button" id="clearSearchBtn" class="clear-btn">پاک کردن</button>
-      </div>
-
-      <div class="chips-row" id="chipsRow">
-        <button type="button" class="chip active" data-filter="all">همه محصولات</button>
-        <button type="button" class="chip" data-filter="nike">نایک مرکیوریال</button>
-        <button type="button" class="chip" data-filter="adidas">آدیداس</button>
-        <button type="button" class="chip" data-filter="women">زنانه</button>
-      </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="result-bar">
-      <span id="resultCount">نمایش ۲ محصول</span>
-      <span id="activeQueryHint"></span>
-    </div>
-    <div id="productsContainer"></div>
+    <div class="product-switcher" id="productSwitcher"></div>
+    <section class="product-card" id="productSection"></section>
   </main>
 
-  <nav class="bottom-nav">
-    <button type="button" class="bottom-item active" id="navHomeBtn">
-      <span>🏠</span>
-      <span>خانه</span>
-    </button>
-    <a href="cart.html" class="bottom-item">
-      <span>🛒 (<span id="bottomBadge">۰</span>)</span>
-      <span>سبد خرید</span>
-    </a>
-  </nav>
+  <div class="sticky-bar">
+    <div class="container sticky-inner">
+      <div class="sticky-text" id="stickyCartSummary">سبد خرید خالی است</div>
+      <a href="cart.html" class="sticky-btn">مشاهده سبد و پرداخت</a>
+    </div>
+  </div>
 
   <script>
     const CART_KEY = "matin_sport_cart";
 
     const PRODUCTS = [
       {
-        id: "nike-mercurial-superfly-10",
-        name: "کفش فوتبال نایک مرکیوریال سوپرفلای ۱۰ آبی",
-        category: "nike",
-        tag: "نایک • استوک فوتبال",
+        id: "shoe-blue-01",
+        tabTitle: "کفش اسپرت آبی",
+        name: "کفش اسپرت آبی متین",
+        price: 1450000,
+        description: "کتانی اسپرت سبک و خوش‌فرم مناسب استفاده روزمره، پیاده‌روی و استایل ورزشی با زیره منعطف.",
+        sizes: [40, 41, 42, 43, 44],
         images: [
-          "1000026499.jpg",
-          "1000026500.jpg",
-          "1000026501.jpg",
-          "1000026502.jpg"
-        ],
-        sizes: [40, 41, 42, 43],
-        defaultSize: 40,
-        defaultPrice: 98800000,
-        sizePrices: {
-          40: 98800000,
-          41: 98900000,
-          42: 98800000,
-          43: 89900000
-        },
-        keywords: "نایک مرکیوریال سوپرفلای 10 ۱۰ آبی صورتی air zoom فوتبال استوک 40 41 42 43"
+          "IMG_20261202_235004.jpg",
+          "IMG_20261202_235016.jpg",
+          "IMG_20261202_235028.jpg",
+          "IMG_20261202_235110.jpg"
+        ]
       },
       {
-        id: "adidas-kj6080-pink",
-        name: "کفش فوتبال استوک دار زنانه آدیداس KJ6080 صورتی",
-        category: "adidas women",
-        tag: "آدیداس • زنانه",
+        id: "shoe-pink-02",
+        tabTitle: "کفش صورتی",
+        name: "کفش صورتی متین اسپرت",
+        price: 1390000,
+        description: "مدل اسپرت و خوش‌استایل با طراحی جذاب، رویه تنفس‌پذیر و راحتی مناسب برای استفاده روزمره.",
+        sizes: [37, 38, 39, 40, 41],
         images: [
-          "1000026526.jpg"
-        ],
-        sizes: [37, 38, 39, 40],
-        defaultSize: 37,
-        defaultPrice: 91500000,
-        sizePrices: {
-          37: 91500000,
-          38: 91500000,
-          39: 69650000,
-          40: 69650000
-        },
-        keywords: "آدیداس kj6080 f50 صورتی زنانه استوک دار فوتبال 37 38 39 40"
+          "Screenshot_2026-12-03-01-32-22-676_ir.torob.jpg"
+        ]
       }
     ];
 
-    const selectedSizeMap = {};
-    const selectedImageIndexMap = {};
-    PRODUCTS.forEach((p) => {
-      selectedSizeMap[p.id] = p.defaultSize;
-      selectedImageIndexMap[p.id] = 0;
-    });
+    let activeProductIndex = 0;
+    let selectedSize = PRODUCTS[0].sizes[1] || PRODUCTS[0].sizes[0];
+    let activeImageIndex = 0;
 
-    let currentFilter = "all";
-    let currentQuery = "";
-
-    const faMap = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9", "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
-    const toEnDigits = (s) => String(s || "").replace(/[۰-۹٠-٩]/g, (ch) => faMap[ch] || ch);
     const toFaDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     const formatPrice = (n) => `${toFaDigits(Number(n || 0).toLocaleString("en-US"))} تومان`;
-
-    function getProductPrice(product, size) {
-      return product.sizePrices?.[Number(size)] ?? product.defaultPrice;
-    }
+    const escapeHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
 
     function getCart() {
       try {
-        return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        const raw = window.localStorage ? window.localStorage.getItem(CART_KEY) : "[]";
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
       } catch {
         return [];
       }
     }
 
-    function updateBadges() {
-      const cart = getCart();
-      const count = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
-      document.getElementById("headerBadge").textContent = toFaDigits(count);
-      document.getElementById("bottomBadge").textContent = toFaDigits(count);
+    function saveCart(cart) {
+      try {
+        if (window.localStorage) window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch {}
+      updateCartUI();
     }
 
-    function filterProducts() {
-      const q = toEnDigits(currentQuery).trim().toLowerCase();
-      return PRODUCTS.filter((p) => {
-        const matchesFilter =
-          currentFilter === "all" || p.category.split(" ").includes(currentFilter);
-        if (!matchesFilter) return false;
-        if (!q) return true;
-        const haystack = toEnDigits(`${p.name} ${p.tag} ${p.keywords} ${p.sizes.join(" ")}`).toLowerCase();
-        return haystack.includes(q);
+    function updateCartUI() {
+      const cart = getCart();
+      const count = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+      const total = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0);
+
+      document.getElementById("headerCartCount").textContent = toFaDigits(count);
+      document.getElementById("stickyCartSummary").textContent = count
+        ? `${toFaDigits(count)} کالا در سبد • جمع کالا: ${formatPrice(total)}`
+        : "سبد خرید خالی است";
+    }
+
+    function renderSwitcher() {
+      const switcher = document.getElementById("productSwitcher");
+      switcher.innerHTML = PRODUCTS.map((prod, idx) => `
+        <button type="button" class="switch-btn ${idx === activeProductIndex ? "active" : ""}" data-prod="${idx}">
+          ${escapeHtml(prod.tabTitle)}
+        </button>
+      `).join("");
+
+      switcher.querySelectorAll("[data-prod]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeProductIndex = Number(btn.dataset.prod);
+          const nextProd = PRODUCTS[activeProductIndex];
+          selectedSize = nextProd.sizes[1] || nextProd.sizes[0];
+          activeImageIndex = 0;
+          renderSwitcher();
+          renderProduct();
+        });
       });
     }
 
-    function renderProducts() {
-      const list = filterProducts();
-      const container = document.getElementById("productsContainer");
-      const countEl = document.getElementById("resultCount");
-      const hintEl = document.getElementById("activeQueryHint");
+    function renderProduct() {
+      const product = PRODUCTS[activeProductIndex] || PRODUCTS[0];
+      const section = document.getElementById("productSection");
+      const currentImg = product.images[activeImageIndex] || product.images[0];
 
-      countEl.textContent = `نمایش ${toFaDigits(list.length)} محصول`;
-      hintEl.textContent = currentQuery.trim() ? `برای «${currentQuery.trim()}»` : "";
-
-      if (!list.length) {
-        container.innerHTML = `
-          <div class="empty-state">
-            <p>محصولی با این عبارت یا فیلتر پیدا نشد.</p>
-            <button type="button" id="resetFiltersBtn">نمایش همه محصولات</button>
+      section.innerHTML = `
+        <div>
+          <div class="main-img-wrap">
+            <img src="${escapeHtml(currentImg)}" alt="${escapeHtml(product.name)}" />
           </div>
-        `;
-        document.getElementById("resetFiltersBtn")?.addEventListener("click", () => {
-          currentQuery = "";
-          currentFilter = "all";
-          document.getElementById("searchInput").value = "";
-          document.getElementById("clearSearchBtn").classList.remove("visible");
-          document.querySelectorAll(".chip").forEach((c) => {
-            c.classList.toggle("active", c.dataset.filter === "all");
-          });
-          renderProducts();
-        });
-        return;
-      }
+          <div class="thumbs">
+            ${product.images.map((img, idx) => `
+              <button type="button" class="thumb-btn ${idx === activeImageIndex ? "active" : ""}" data-thumb="${idx}">
+                <img src="${escapeHtml(img)}" alt="تصویر ${toFaDigits(idx + 1)}" />
+              </button>
+            `).join("")}
+          </div>
+        </div>
 
-      container.innerHTML = `
-        <div class="products-grid">
-          ${list.map((p) => {
-            const activeSize = selectedSizeMap[p.id];
-            const activePrice = getProductPrice(p, activeSize);
-            const imgIdx = selectedImageIndexMap[p.id] || 0;
-            const currentImg = p.images[imgIdx] || p.images[0];
+        <div>
+          <span class="badge">جدید • متین اسپرت</span>
+          <h1 class="title">${escapeHtml(product.name)}</h1>
+          <div class="price">${formatPrice(product.price)}</div>
+          <p class="desc">${escapeHtml(product.description)}</p>
 
-            return `
-              <article class="product-card" data-product-id="${p.id}">
-                <img src="${currentImg}" alt="${p.name}" class="product-img" id="main-img-${p.id}" />
-                ${p.images.length > 1 ? `
-                  <div class="thumbs-row">
-                    ${p.images.map((src, i) => `
-                      <button
-                        type="button"
-                        class="thumb-btn ${i === imgIdx ? "active" : ""}"
-                        data-img-index="${i}"
-                        aria-label="تصویر ${toFaDigits(i + 1)}"
-                      >
-                        <img src="${src}" alt="${p.name} - تصویر ${toFaDigits(i + 1)}" />
-                      </button>
-                    `).join("")}
-                  </div>
-                ` : ""}
-                <span class="product-tag">${p.tag}</span>
-                <h2 class="product-title">${p.name}</h2>
+          <span class="section-label">انتخاب سایز:</span>
+          <div class="sizes">
+            ${product.sizes.map((sz) => `
+              <button type="button" class="size-btn ${sz === selectedSize ? "active" : ""}" data-size="${sz}">
+                ${toFaDigits(sz)}
+              </button>
+            `).join("")}
+          </div>
 
-                <div class="sizes-label">انتخاب سایز:</div>
-                <div class="sizes-list">
-                  ${p.sizes.map((sz) => `
-                    <button
-                      type="button"
-                      class="size-btn ${Number(sz) === Number(activeSize) ? "active" : ""}"
-                      data-size="${sz}"
-                    >${toFaDigits(sz)}</button>
-                  `).join("")}
-                </div>
-
-                <div class="price-row">
-                  <span class="price-label">قیمت سایز ${toFaDigits(activeSize)}:</span>
-                  <span class="price-value" id="price-${p.id}">${formatPrice(activePrice)}</span>
-                </div>
-
-                <button type="button" class="add-btn" data-add="${p.id}">افزودن به سبد خرید</button>
-                <div class="toast" id="toast-${p.id}"></div>
-              </article>
-            `;
-          }).join("")}
+          <div class="actions">
+            <button type="button" class="btn-add" id="addToCartBtn">افزودن به سبد خرید</button>
+            <a href="cart.html" class="btn-go-cart">رفتن به سبد خرید</a>
+          </div>
+          <div class="feedback" id="addFeedback"></div>
         </div>
       `;
 
-      container.querySelectorAll(".product-card").forEach((card) => {
-        const pid = card.dataset.productId;
-        const product = PRODUCTS.find((item) => item.id === pid);
+      document.querySelectorAll("[data-thumb]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeImageIndex = Number(btn.dataset.thumb);
+          renderProduct();
+        });
+      });
 
-        card.querySelectorAll(".thumb-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.dataset.imgIndex);
-            selectedImageIndexMap[pid] = idx;
-            const mainImg = document.getElementById(`main-img-${pid}`);
-            if (mainImg && product.images[idx]) {
-              mainImg.src = product.images[idx];
-            }
-            card.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
+      document.querySelectorAll("[data-size]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedSize = Number(btn.dataset.size);
+          renderProduct();
+        });
+      });
+
+      document.getElementById("addToCartBtn").addEventListener("click", () => {
+        const cart = getCart();
+        const existingIndex = cart.findIndex((item) => item.id === product.id && Number(item.size) === Number(selectedSize));
+
+        if (existingIndex > -1) {
+          cart[existingIndex].qty = Number(cart[existingIndex].qty || 1) + 1;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            size: selectedSize,
+            qty: 1,
+            image: product.images[0]
           });
-        });
+        }
 
-        card.querySelectorAll(".size-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const sz = Number(btn.dataset.size);
-            selectedSizeMap[pid] = sz;
-            card.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            card.querySelector(".price-label").textContent = `قیمت سایز ${toFaDigits(sz)}:`;
-            document.getElementById(`price-${pid}`).textContent = formatPrice(getProductPrice(product, sz));
-          });
-        });
-
-        card.querySelector(".add-btn").addEventListener("click", () => {
-          const size = selectedSizeMap[pid];
-          const price = getProductPrice(product, size);
-          const cart = getCart();
-          const chosenImage = product.images[selectedImageIndexMap[pid] || 0] || product.images[0];
-          const existing = cart.find((item) => item.id === product.id && Number(item.size) === Number(size));
-
-          if (existing) {
-            existing.qty += 1;
-            existing.price = price;
-          } else {
-            cart.push({
-              id: product.id,
-              name: product.name,
-              size,
-              price,
-              qty: 1,
-              image: chosenImage
-            });
-          }
-
-          localStorage.setItem(CART_KEY, JSON.stringify(cart));
-          updateBadges();
-
-          const toast = document.getElementById(`toast-${pid}`);
-          toast.textContent = `سایز ${toFaDigits(size)} به سبد خرید اضافه شد.`;
-          setTimeout(() => {
-            if (toast) toast.textContent = "";
-          }, 2200);
-        });
+        saveCart(cart);
+        const fb = document.getElementById("addFeedback");
+        if (fb) fb.textContent = `سایز ${toFaDigits(selectedSize)} به سبد خرید اضافه شد.`;
       });
     }
 
-    const searchInput = document.getElementById("searchInput");
-    const clearBtn = document.getElementById("clearSearchBtn");
-
-    searchInput.addEventListener("input", (e) => {
-      currentQuery = e.target.value;
-      clearBtn.classList.toggle("visible", currentQuery.trim().length > 0);
-      renderProducts();
-    });
-
-    clearBtn.addEventListener("click", () => {
-      currentQuery = "";
-      searchInput.value = "";
-      clearBtn.classList.remove("visible");
-      renderProducts();
-    });
-
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        currentFilter = chip.dataset.filter;
-        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        renderProducts();
-      });
-    });
-
-    document.getElementById("navHomeBtn").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    window.addEventListener("pageshow", updateBadges);
-    window.addEventListener("storage", (e) => {
-      if (e.key === CART_KEY) updateBadges();
-    });
-
-    updateBadges();
-    renderProducts();
+    renderSwitcher();
+    renderProduct();
+    updateCartUI();
+    window.addEventListener("pageshow", updateCartUI);
   </script>
 </body>
 </html>
