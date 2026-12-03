@@ -92,9 +92,7 @@
       gap: 10px;
     }
 
-    .search-box:focus-within {
-      border-color: var(--accent);
-    }
+    .search-box:focus-within { border-color: var(--accent); }
 
     .search-icon {
       color: var(--accent);
@@ -191,6 +189,37 @@
       object-fit: cover;
       border-radius: 12px;
       background: var(--surface-2);
+      display: block;
+    }
+
+    .thumbs-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+
+    .thumb-btn {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      padding: 2px;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .thumb-btn.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
       display: block;
     }
 
@@ -336,7 +365,7 @@
           type="search"
           id="searchInput"
           class="search-input"
-          placeholder="جستجو در متین اسپرت (مثلاً مرکیوریال، آدیداس، KJ6080، صورتی، ۴۰)..."
+          placeholder="جستجو در متین اسپرت (مثلاً مرکیوریال، آدیداس، آبی، صورتی، ۴۰)..."
           autocomplete="off"
         />
         <button type="button" id="clearSearchBtn" class="clear-btn">پاک کردن</button>
@@ -345,7 +374,7 @@
       <div class="chips-row" id="chipsRow">
         <button type="button" class="chip active" data-filter="all">همه محصولات</button>
         <button type="button" class="chip" data-filter="nike">نایک مرکیوریال</button>
-        <button type="button" class="chip" data-filter="adidas">آدیداس KJ6080</button>
+        <button type="button" class="chip" data-filter="adidas">آدیداس</button>
         <button type="button" class="chip" data-filter="women">زنانه</button>
       </div>
     </div>
@@ -376,26 +405,34 @@
     const PRODUCTS = [
       {
         id: "nike-mercurial-superfly-10",
-        name: "کفش فوتبال نایک مرکیوریال سوپرفلای ۱۰",
+        name: "کفش فوتبال نایک مرکیوریال سوپرفلای ۱۰ آبی",
         category: "nike",
         tag: "نایک • استوک فوتبال",
-        image: "mercurial-superfly-10-side.jpg",
+        images: [
+          "1000026499.jpg",
+          "1000026500.jpg",
+          "1000026501.jpg",
+          "1000026502.jpg"
+        ],
         sizes: [40, 41, 42, 43],
         defaultSize: 40,
         defaultPrice: 98800000,
         sizePrices: {
           40: 98800000,
           41: 98900000,
+          42: 98800000,
           43: 89900000
         },
-        keywords: "نایک مرکیوریال سوپرفلای 10 ۱۰ فوتبال استوک 40 41 42 43"
+        keywords: "نایک مرکیوریال سوپرفلای 10 ۱۰ آبی صورتی air zoom فوتبال استوک 40 41 42 43"
       },
       {
         id: "adidas-kj6080-pink",
         name: "کفش فوتبال استوک دار زنانه آدیداس KJ6080 صورتی",
         category: "adidas women",
         tag: "آدیداس • زنانه",
-        image: "adidas-kj6080-pink-1.jpg",
+        images: [
+          "1000026526.jpg"
+        ],
         sizes: [37, 38, 39, 40],
         defaultSize: 37,
         defaultPrice: 91500000,
@@ -405,18 +442,22 @@
           39: 69650000,
           40: 69650000
         },
-        keywords: "آدیداس kj6080 صورتی زنانه استوک دار فوتبال 37 38 39 40"
+        keywords: "آدیداس kj6080 f50 صورتی زنانه استوک دار فوتبال 37 38 39 40"
       }
     ];
 
     const selectedSizeMap = {};
+    const selectedImageIndexMap = {};
     PRODUCTS.forEach((p) => {
       selectedSizeMap[p.id] = p.defaultSize;
+      selectedImageIndexMap[p.id] = 0;
     });
 
     let currentFilter = "all";
     let currentQuery = "";
 
+    const faMap = { "۰": "0", "۱": "1", "۲": "2", "۳": "3", "۴": "4", "۵": "5", "۶": "6", "۷": "7", "۸": "8", "۹": "9", "٠": "0", "١": "1", "٢": "2", "٣": "3", "٤": "4", "٥": "5", "٦": "6", "٧": "7", "٨": "8", "٩": "9" };
+    const toEnDigits = (s) => String(s || "").replace(/[۰-۹٠-٩]/g, (ch) => faMap[ch] || ch);
     const toFaDigits = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
     const formatPrice = (n) => `${toFaDigits(Number(n || 0).toLocaleString("en-US"))} تومان`;
 
@@ -440,13 +481,13 @@
     }
 
     function filterProducts() {
-      const q = currentQuery.trim().toLowerCase();
+      const q = toEnDigits(currentQuery).trim().toLowerCase();
       return PRODUCTS.filter((p) => {
         const matchesFilter =
           currentFilter === "all" || p.category.split(" ").includes(currentFilter);
         if (!matchesFilter) return false;
         if (!q) return true;
-        const haystack = `${p.name} ${p.tag} ${p.keywords} ${p.sizes.join(" ")}`.toLowerCase();
+        const haystack = toEnDigits(`${p.name} ${p.tag} ${p.keywords} ${p.sizes.join(" ")}`).toLowerCase();
         return haystack.includes(q);
       });
     }
@@ -485,10 +526,26 @@
           ${list.map((p) => {
             const activeSize = selectedSizeMap[p.id];
             const activePrice = getProductPrice(p, activeSize);
+            const imgIdx = selectedImageIndexMap[p.id] || 0;
+            const currentImg = p.images[imgIdx] || p.images[0];
 
             return `
               <article class="product-card" data-product-id="${p.id}">
-                <img src="${p.image}" alt="${p.name}" class="product-img" />
+                <img src="${currentImg}" alt="${p.name}" class="product-img" id="main-img-${p.id}" />
+                ${p.images.length > 1 ? `
+                  <div class="thumbs-row">
+                    ${p.images.map((src, i) => `
+                      <button
+                        type="button"
+                        class="thumb-btn ${i === imgIdx ? "active" : ""}"
+                        data-img-index="${i}"
+                        aria-label="تصویر ${toFaDigits(i + 1)}"
+                      >
+                        <img src="${src}" alt="${p.name} - تصویر ${toFaDigits(i + 1)}" />
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : ""}
                 <span class="product-tag">${p.tag}</span>
                 <h2 class="product-title">${p.name}</h2>
 
@@ -520,6 +577,19 @@
         const pid = card.dataset.productId;
         const product = PRODUCTS.find((item) => item.id === pid);
 
+        card.querySelectorAll(".thumb-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.imgIndex);
+            selectedImageIndexMap[pid] = idx;
+            const mainImg = document.getElementById(`main-img-${pid}`);
+            if (mainImg && product.images[idx]) {
+              mainImg.src = product.images[idx];
+            }
+            card.querySelectorAll(".thumb-btn").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+
         card.querySelectorAll(".size-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
             const sz = Number(btn.dataset.size);
@@ -535,6 +605,7 @@
           const size = selectedSizeMap[pid];
           const price = getProductPrice(product, size);
           const cart = getCart();
+          const chosenImage = product.images[selectedImageIndexMap[pid] || 0] || product.images[0];
           const existing = cart.find((item) => item.id === product.id && Number(item.size) === Number(size));
 
           if (existing) {
@@ -547,7 +618,7 @@
               size,
               price,
               qty: 1,
-              image: product.image
+              image: chosenImage
             });
           }
 
@@ -590,6 +661,11 @@
 
     document.getElementById("navHomeBtn").addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    window.addEventListener("pageshow", updateBadges);
+    window.addEventListener("storage", (e) => {
+      if (e.key === CART_KEY) updateBadges();
     });
 
     updateBadges();
