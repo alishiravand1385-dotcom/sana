@@ -479,7 +479,26 @@
       if (addressEl) customerDraft.address = addressEl.value;
     }
 
+    function readHashCart() {
+      try {
+        const hash = window.location.hash || "";
+        const match = hash.match(/cart=([^&]+)/);
+        if (!match) return null;
+        const parsed = JSON.parse(decodeURIComponent(match[1]));
+        return Array.isArray(parsed) ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+
     function getCart() {
+      const fromHash = readHashCart();
+      if (fromHash && fromHash.length) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(CART_KEY, JSON.stringify(fromHash));
+        } catch {}
+        return fromHash;
+      }
       try {
         const raw = window.localStorage ? window.localStorage.getItem(CART_KEY) : "[]";
         const parsed = JSON.parse(raw || "[]");
@@ -493,6 +512,9 @@
       snapshotForm();
       try {
         if (window.localStorage) window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch {}
+      try {
+        window.history.replaceState(null, "", cart.length ? `#cart=${encodeURIComponent(JSON.stringify(cart))}` : "#");
       } catch {}
       render();
     }
@@ -585,10 +607,7 @@
         status: selectedPayment === "online" ? "online_ready" : "cod_confirmed"
       });
 
-      try {
-        if (window.localStorage) window.localStorage.setItem(CART_KEY, "[]");
-      } catch {}
-      render();
+      saveCart([]);
 
       renderConfirmation({
         ...orderRecord,
@@ -639,7 +658,7 @@
             <div class="cart-list">
               ${cart.map((item, idx) => `
                 <div class="cart-item">
-                  <img src="${escapeHtml(item.image || "1000026499.jpg")}" alt="${escapeHtml(item.name || "محصول")}" />
+                  <img src="${escapeHtml(item.image || "IMG_20261202_235004.jpg")}" alt="${escapeHtml(item.name || "محصول")}" />
                   <div>
                     <div class="item-title">${escapeHtml(item.name || "محصول")}</div>
                     <div class="item-sub">سایز: ${toFaDigits(item.size || "-")}</div>
@@ -650,18 +669,4 @@
                         <span class="qty-num">${toFaDigits(item.qty || 1)}</span>
                         <button type="button" class="qty-btn" data-action="dec" data-index="${idx}">−</button>
                       </div>
-                      <button type="button" class="remove-btn" data-action="del" data-index="${idx}">🗑 حذف</button>
-                    </div>
-                  </div>
-                </div>
-              `).join("")}
-            </div>
-
-            <div class="delivery-status-box">
-              <div class="delivery-lines">
-                <div class="delivery-line">
-                  <span class="line-label">زمان ارسال</span>
-                  <span class="line-val ${selectedSlot ? "ok" : "warn"}">${selectedSlot ? escapeHtml(selectedSlot) : "انتخاب نشده"}</span>
-                </div>
-                <div class="delivery-line">
-                  <span class="line
+                      <butto
