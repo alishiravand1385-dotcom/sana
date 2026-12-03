@@ -195,9 +195,7 @@
       cursor: pointer;
     }
 
-    .time-select-btn.selected {
-      background: var(--accent-soft);
-    }
+    .time-select-btn.selected { background: var(--accent-soft); }
 
     .slots-panel {
       margin-top: 14px;
@@ -327,9 +325,6 @@
       font-weight: 900;
     }
 
-    .summary-row.total span:first-child { color: var(--text); }
-    .summary-row.total span:last-child { color: var(--text); }
-
     .status-msg {
       margin-top: 10px;
       font-size: 0.84rem;
@@ -345,12 +340,7 @@
       margin-top: 14px;
     }
 
-    .order-result h2 {
-      font-size: 1.05rem;
-      color: var(--ok);
-      margin-bottom: 8px;
-    }
-
+    .order-result h2 { font-size: 1.05rem; color: var(--ok); margin-bottom: 8px; }
     .order-meta { font-size: 0.88rem; margin-bottom: 8px; }
 
     .sticky-bar {
@@ -419,7 +409,12 @@
   </header>
 
   <main class="container">
-    <div id="cartContainer"></div>
+    <div id="cartContainer">
+      <div class="empty-box">
+        <p>سبد خرید شما در حال حاضر خالی است.</p>
+        <a href="index.html">مشاهده کفش‌ها</a>
+      </div>
+    </div>
     <div id="orderConfirmation"></div>
   </main>
 
@@ -436,7 +431,6 @@
   <script>
     const CART_KEY = "matin_sport_cart";
     const ORDERS_KEY = "matin_sport_orders";
-
     const ONLINE_GATEWAY_URL = "";
     const SHIPPING_COST = 120000;
 
@@ -487,7 +481,9 @@
 
     function getCart() {
       try {
-        return JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+        const raw = window.localStorage ? window.localStorage.getItem(CART_KEY) : "[]";
+        const parsed = JSON.parse(raw || "[]");
+        return Array.isArray(parsed) ? parsed : [];
       } catch {
         return [];
       }
@@ -495,7 +491,9 @@
 
     function saveCart(cart) {
       snapshotForm();
-      localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      try {
+        if (window.localStorage) window.localStorage.setItem(CART_KEY, JSON.stringify(cart));
+      } catch {}
       render();
     }
 
@@ -527,9 +525,10 @@
 
     function saveOrderRecord(order) {
       try {
-        const list = JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+        if (!window.localStorage) return;
+        const list = JSON.parse(window.localStorage.getItem(ORDERS_KEY) || "[]");
         list.unshift(order);
-        localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
+        window.localStorage.setItem(ORDERS_KEY, JSON.stringify(list));
       } catch {}
     }
 
@@ -555,7 +554,7 @@
       const customer = getCustomerData();
       if (!validateBeforeSubmit(customer)) return;
 
-      const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
+      const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0);
       const payable = itemsTotal + SHIPPING_COST;
       const payInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
       const orderCode = `MS-${Date.now().toString().slice(-6)}`;
@@ -586,7 +585,9 @@
         status: selectedPayment === "online" ? "online_ready" : "cod_confirmed"
       });
 
-      localStorage.setItem(CART_KEY, "[]");
+      try {
+        if (window.localStorage) window.localStorage.setItem(CART_KEY, "[]");
+      } catch {}
       render();
 
       renderConfirmation({
@@ -599,78 +600,68 @@
     }
 
     function render() {
-      const cart = getCart();
-      if (!cart.length) {
-        stickyBar.style.display = "none";
+      try {
+        const cart = getCart();
+        if (!cart.length) {
+          stickyBar.style.display = "none";
+          container.innerHTML = `
+            <div class="empty-box">
+              <p>سبد خرید شما در حال حاضر خالی است.</p>
+              <a href="index.html">مشاهده کفش‌ها</a>
+            </div>
+          `;
+          return;
+        }
+
+        confirmationBox.innerHTML = "";
+        stickyBar.style.display = "block";
+
+        const totalCount = cart.reduce((sum, item) => sum + Number(item.qty || 1), 0);
+        const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price || 0) * Number(item.qty || 1), 0);
+        const payable = itemsTotal + SHIPPING_COST;
+        const payInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
+        const submitBtnText = selectedSlot ? payInfo.cta : "زمان ارسال تعیین کنید";
+
+        document.getElementById("stickyLabel").textContent = "مبلغ قابل پرداخت";
+        document.getElementById("stickyTotal").textContent = formatPrice(payable);
+        document.getElementById("stickySubmitBtn").textContent = submitBtnText;
+
         container.innerHTML = `
-          <div class="empty-box">
-            <p>سبد خرید شما در حال حاضر خالی است.</p>
-            <a href="index.html">مشاهده کفش‌ها</a>
-          </div>
-        `;
-        return;
-      }
+          <div class="block-title">شیوه و زمان ارسال</div>
+          <div class="card">
+            <div class="shipment-title">مرسوله ۱ از ۱</div>
+            <div class="shipment-meta">
+              <span>🚚 ارسال عادی</span>
+              <span>•</span>
+              <span>${toFaDigits(totalCount)} کالا</span>
+            </div>
 
-      confirmationBox.innerHTML = "";
-      stickyBar.style.display = "block";
-
-      const totalCount = cart.reduce((sum, item) => sum + Number(item.qty), 0);
-      const itemsTotal = cart.reduce((sum, item) => sum + Number(item.price) * Number(item.qty), 0);
-      const payable = itemsTotal + SHIPPING_COST;
-      const payInfo = PAYMENT_METHODS[selectedPayment] || PAYMENT_METHODS.online;
-      const submitBtnText = selectedSlot ? payInfo.cta : "زمان ارسال تعیین کنید";
-
-      document.getElementById("stickyLabel").textContent = "مبلغ قابل پرداخت";
-      document.getElementById("stickyTotal").textContent = formatPrice(payable);
-      document.getElementById("stickySubmitBtn").textContent = submitBtnText;
-
-      container.innerHTML = `
-        <div class="block-title">شیوه و زمان ارسال</div>
-        <div class="card">
-          <div class="shipment-title">مرسوله ۱ از ۱</div>
-          <div class="shipment-meta">
-            <span>🚚 ارسال عادی</span>
-            <span>•</span>
-            <span>${toFaDigits(totalCount)} کالا</span>
-          </div>
-
-          <div class="cart-list">
-            ${cart.map((item, idx) => `
-              <div class="cart-item">
-                <img src="${escapeHtml(item.image || "1000026499.jpg")}" alt="${escapeHtml(item.name)}" />
-                <div>
-                  <div class="item-title">${escapeHtml(item.name)}</div>
-                  <div class="item-sub">سایز: ${toFaDigits(item.size)}</div>
-                  <div class="item-price">${formatPrice(Number(item.price) * Number(item.qty))}</div>
-                  <div class="item-actions">
-                    <div class="qty-pill">
-                      <button type="button" class="qty-btn" data-action="inc" data-index="${idx}">+</button>
-                      <span class="qty-num">${toFaDigits(item.qty)}</span>
-                      <button type="button" class="qty-btn" data-action="dec" data-index="${idx}">−</button>
+            <div class="cart-list">
+              ${cart.map((item, idx) => `
+                <div class="cart-item">
+                  <img src="${escapeHtml(item.image || "1000026499.jpg")}" alt="${escapeHtml(item.name || "محصول")}" />
+                  <div>
+                    <div class="item-title">${escapeHtml(item.name || "محصول")}</div>
+                    <div class="item-sub">سایز: ${toFaDigits(item.size || "-")}</div>
+                    <div class="item-price">${formatPrice(Number(item.price || 0) * Number(item.qty || 1))}</div>
+                    <div class="item-actions">
+                      <div class="qty-pill">
+                        <button type="button" class="qty-btn" data-action="inc" data-index="${idx}">+</button>
+                        <span class="qty-num">${toFaDigits(item.qty || 1)}</span>
+                        <button type="button" class="qty-btn" data-action="dec" data-index="${idx}">−</button>
+                      </div>
+                      <button type="button" class="remove-btn" data-action="del" data-index="${idx}">🗑 حذف</button>
                     </div>
-                    <button type="button" class="remove-btn" data-action="del" data-index="${idx}">🗑 حذف</button>
                   </div>
                 </div>
-              </div>
-            `).join("")}
-          </div>
-
-          <div class="delivery-status-box">
-            <div class="delivery-lines">
-              <div class="delivery-line">
-                <span class="line-label">زمان ارسال</span>
-                <span class="line-val ${selectedSlot ? "ok" : "warn"}">${selectedSlot ? escapeHtml(selectedSlot) : "انتخاب نشده"}</span>
-              </div>
-              <div class="delivery-line">
-                <span class="line-label">هزینه ارسال</span>
-                <span class="line-val">${formatPrice(SHIPPING_COST)}</span>
-              </div>
+              `).join("")}
             </div>
-            <button type="button" class="time-select-btn ${selectedSlot ? "selected" : ""}" id="toggleSlotsBtn">
-              ${selectedSlot ? "تغییر زمان ارسال" : "انتخاب زمان ارسال"}
-            </button>
-          </div>
 
-          ${slotsOpen ? `
-            <div class="slots-panel">
-              <div class="slots-head">بازه زمانی ت
+            <div class="delivery-status-box">
+              <div class="delivery-lines">
+                <div class="delivery-line">
+                  <span class="line-label">زمان ارسال</span>
+                  <span class="line-val ${selectedSlot ? "ok" : "warn"}">${selectedSlot ? escapeHtml(selectedSlot) : "انتخاب نشده"}</span>
+                </div>
+                <div class="delivery-line">
+                  <span class="line
