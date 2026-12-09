@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oops Heart ❤️</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  background:#000;
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:Arial,sans-serif;
+}
+.heart{
+  position:relative;
+  width:260px;
+  height:260px;
+  background:#F2483E;
+  transform:rotate(-45deg);
+  animation:beat 1.2s infinite;
+  box-shadow:0 0 40px #F2483E;
+}
+.heart:before,.heart:after{
+  content:"";
+  position:absolute;
+  width:260px;
+  height:260px;
+  background:#F2483E;
+  border-radius:50%;
+}
+.heart:before{top:-130px;left:0}
+.heart:after{left:130px;top:0}
+.words{
+  position:absolute;
+  width:390px;
+  height:390px;
+  left:-65px;
+  top:-65px;
+  transform:rotate(45deg);
+  z-index:2;
+  display:flex;
+  flex-wrap:wrap;
+  align-content:center;
+  justify-content:center;
+  gap:6px;
+  overflow:hidden;
+}
+.words span{
+  color:white;
+  font-size:12px;
+  font-weight:bold;
+  text-shadow:0 0 8px white,0 0 15px red;
+  animation:glow 2s infinite alternate;
+}
+@keyframes beat{
+  0%,100%{transform:rotate(-45deg) scale(1)}
+  50%{transform:rotate(-45deg) scale(1.07)}
+}
+@keyframes glow{
+  from{opacity:.55}
+  to{opacity:1}
+}
+</style>
+</head>
+<body>
+
+<div class="heart">
+  <div class="words" id="words"></div>
+</div>
+
+<script>
+const phrases=[
+"گوه خوردم",
+"I messed up",
+"J'ai merdé",
+"Ho sbagliato",
+"La cagué",
+"Fiz besteira",
+"Ich hab Mist gebaut",
+"Ik heb het verpest",
+"Sıçtım",
+"Я облажался",
+"Я накосячил",
+"Aku salah",
+"Dałem ciała",
+"やらかした",
+"我搞砸了",
+"망했어",
+"ฉันพลาดแล้ว",
+"मैंने गड़बड़ कर दी",
+"J'ai fait une erreur",
+"I screwed up"
+];
+
+const container=document.getElementById("words");
+
+for(let i=0;i<180;i++){
+  const span=document.createElement("span");
+  span.textContent=phrases[i%phrases.length];
+  container.appendChild(span);
+}
+</script>
+
+</body>
+</html>
